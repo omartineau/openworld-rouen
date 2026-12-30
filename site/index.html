@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rouen en 3D · omartineau</title>
+<meta name="description" content="Explorez Rouen en trois dimensions, de la cathédrale Notre-Dame aux quais de Seine. Une carte d’omartineau réalisée avec OpenCities.">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#123b40;--paper:#fffef9;--pad:clamp(12px,2vw,24px)}
+body{margin:0;color:var(--ink);font:500 14px system-ui,sans-serif;background:#cfdee3}
+main{position:fixed;inset:0 0 calc(24px + env(safe-area-inset-bottom)) 0}
+#city{height:100%}
+.bar,nav,output,dialog{border:none;background:var(--paper);box-shadow:0 2px 6px #102f3826,0 8px 26px #102f381f;border-radius:15px}
+.bar,nav{position:absolute;top:calc(var(--pad) + env(safe-area-inset-top));display:flex;align-items:center}
+.bar{left:var(--pad);height:54px;padding:0 14px;max-width:calc(100% - var(--pad)*2 - 56px)}
+h1{font: bold 26px/1 Georgia,serif;letter-spacing:-1px;margin:0 15px 0 8px}
+.bar>svg{width:26px;height:34px;color:#11776b;flex-shrink:0}
+label{position:relative;display:flex;align-items:center;min-width:0;border-left:1px solid #d6dcd8;padding-left:13px}
+label svg{position:absolute;right:0;pointer-events:none;width:16px}
+select,button{appearance:none;cursor:pointer;font:inherit;color:inherit;border:0;background:transparent}
+select{font-weight:600;min-width:0;width:215px;height:32px;text-overflow:ellipsis;padding-right:24px}
+select:disabled,button:disabled{opacity:.55;cursor:progress}
+nav{right:var(--pad);padding:4px;flex-direction:column;gap:2px}
+button{border-radius:11px;width:40px;height:40px;display:grid;place-items:center}
+button:hover,select:hover{color:#087566}
+button:hover{background:#e8f1eb}
+button[aria-pressed=true]{background:var(--ink);color:white}
+button+hr{border:none;border-top:1px solid #d6dcd8;width:27px;margin:3px}
+svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+output{position:absolute;left:50%;transform:translateX(-50%);bottom:100px;padding:10px 16px;text-align:center;max-width:70%;width:max-content;pointer-events:none}
+#load{top:50%;bottom:auto;transform:translate(-50%,-50%)}
+footer{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:8px;color:white;background:#12383b;font-size:12px;padding-bottom:env(safe-area-inset-bottom);height:calc(24px + env(safe-area-inset-bottom))}
+a,footer button{color:inherit;text-underline-offset:2px;text-decoration:underline}
+footer button{padding:0;width:auto;height:100%}
+footer button:hover{background:none;color:#bfead9}
+dialog{max-width:min(440px,92vw);color:inherit;padding:26px;line-height:1.55}
+dialog h2{margin:0;font: bold 24px Georgia,serif}
+dialog::backdrop{background:#10252c66}
+dialog button{position:absolute;top:14px;right:14px;font-size:26px}
+dialog p:last-child{margin-bottom:0}
+@media(max-width:520px){h1{font-size:22px;margin:0 10px 0 0}.bar>svg{display:none}.bar{height:48px;padding:0 10px}label{padding-left:10px}select{font-size:13px}footer{font-size:11px;gap:5px}}
+@media(max-height:500px){nav{flex-direction:row;right:var(--pad);top:auto;bottom:56px}nav hr{display:none}.bar{height:42px}output{bottom:112px}}
+</style>
+</head>
+<body>
+<main>
+<div id="city"></div>
+<div class="bar">
+<svg viewBox="0 0 30 38" aria-hidden="true"><path d="M2 35V14l2 2 2-6 2 6 2-2v10l5-4 5 4V12l2 2 2-6 2 6 2-2v23zm10-2v-4q3-5 6 0v4M5 22v5m20-5v5M12 19l3-17 3 17"/></svg>
+<h1>Rouen</h1>
+<label><select id="where" aria-label="Aller à un lieu" disabled><option value="">Explorer les lieux</option></select><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></label>
+</div>
+<nav aria-label="Commandes de la carte"></nav>
+<output id="load">Chargement de Rouen en 3D…</output>
+<output id="picked" hidden></output>
+</main>
+<footer><span>Modèles © omartineau · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span> · <button id="info">Sources et licences</button></footer>
+<dialog aria-labelledby="heading"><button aria-label="Fermer" onclick="this.parentNode.close()">×</button>
+<h2 id="heading">Rouen en 3D</h2>
+<p>Carte réalisée par <strong>omartineau</strong> avec <a href="https://opencities.dev">OpenCities</a>. Les 60 modèles originaux sont sous <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Certaines hauteurs et proportions sont estimées.</p>
+<p>Données <a href="https://github.com/omartineau/openworld-rouen/tree/main/site/places/fr/rouen">OpenCities</a> et © <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a> sous <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>.</p>
+<p>© IGN, LiDAR HD, BD TOPO et BD ORTHO sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/">Licence Ouverte 2.0</a>. Relief et images aériennes simplifiés. Noms multilingues de Wikidata et textures d’ambientCG sous CC0.</p>
+<p><a href="SOURCES.md">Références des modèles</a> · <a href="DATA-LICENSE.md">Données</a> · <a href="ATTRIBUTION.md">Crédits</a> · <a href="LICENSE.txt">Moteur</a> · <a href="THIRD-PARTY.md">Bibliothèques</a></p>
+</dialog>
+<script type="module">
+import {mountCity} from './opencities.js'
+const stops=[{"name":"Cathédrale Notre-Dame de Rouen","id":"w63420359","at":[49.440247,1.094843]},{"name":"Gros-Horloge","id":"w63205872","at":[49.4415,1.091197]},{"name":"Église Sainte-Jeanne-d'Arc de Rouen","id":"w63606197","at":[49.442954,1.08823]},{"name":"Abbatiale de Saint-Ouen de Rouen","id":"w64451463","at":[49.44256,1.099551]},{"name":"Aître Saint-Maclou","id":"w64201735","at":[49.440253,1.099872]},{"name":"Chai à vin","id":"w64913239","at":[49.445426,1.057999]},{"name":"Chapelle Corneille","id":"w64451657","at":[49.444668,1.100203]},{"name":"Chapelle Saint-Julien","id":"w65318582","at":[49.420793,1.058006]},{"name":"Église Saint-Godard","id":"w64181197","at":[49.444956,1.095529]},{"name":"Église Saint-Maclou","id":"w64201546","at":[49.439784,1.098381]},{"name":"Église Saint-Paul","id":"w64470164","at":[49.434079,1.106224]},{"name":"Église Sainte-Madeleine","id":"w64922465","at":[49.445915,1.080311]},{"name":"Embarcadère Jean Ango","id":"w61459868","at":[49.443317,1.071653]},{"name":"Fontaine Sainte-Marie","id":"w64452088","at":[49.447071,1.100562]},{"name":"Gare de Rouen Rive-Droite","id":"w1197456542","at":[49.448667,1.094087]},{"name":"Grue Picasso est","id":"w78080433","at":[49.440619,1.07558]},{"name":"Grue Picasso ouest","id":"w78080434","at":[49.440743,1.075065]},{"name":"Halle aux Toiles","id":"w63230754","at":[49.438066,1.095044]},{"name":"Hôtel de Bourgtheroulde","id":"r1084226","at":[49.442094,1.088074]},{"name":"Hôtel de Région de Normandie","id":"w64201641","at":[49.437781,1.103349]},{"name":"Hôtel de ville de Rouen","id":"w64452295","at":[49.443379,1.100025]},{"name":"Hôtel-Dieu","id":"w64924158","at":[49.446105,1.080495]},{"name":"Maisons de drapiers, rue Eau-de-Robec","id":"w1551383069","at":[49.441557,1.102271]},{"name":"Marégraphe de Rouen","id":"w64914147","at":[49.441716,1.078455]},{"name":"Musée des Beaux-Arts de Rouen","id":"w64181527","at":[49.444742,1.094512]},{"name":"Musée Flaubert - Histoire de la Médecine","id":"w64920532","at":[49.445353,1.081689]},{"name":"Musée national de l’Éducation","id":"w64400602","at":[49.441349,1.101699]},{"name":"Muséum d'histoire naturelle","id":"w64180707","at":[49.447088,1.098998]},{"name":"Orangerie du Jardin des Plantes","id":"w65039881","at":[49.422845,1.077954]},{"name":"Palais de Justice","id":"r1013841","at":[49.442311,1.092404]},{"name":"Pavillon du Jardin des Plantes","id":"w65037916","at":[49.421847,1.078375]},{"name":"Péniches du quai de Paris","id":"n1583222222","at":[49.435125,1.100526]},{"name":"Place de la Pucelle","id":"w63606084","at":[49.442227,1.088757]},{"name":"Place du Vieux-Marché","id":"w63606180","at":[49.4427,1.087573]},{"name":"Pont Boieldieu","id":"w82565552","at":[49.4371,1.091142]},{"name":"Pont Guillaume-le-Conquérant","id":"w102777110","at":[49.440548,1.081276]},{"name":"Pont Gustave-Flaubert","id":"w339160917","at":[49.442514,1.064745]},{"name":"Pont Jeanne d’Arc","id":"w76827435","at":[49.43789,1.088106]},{"name":"Pont Mathilde","id":"w385568695","at":[49.431321,1.102947]},{"name":"Pont Pierre-Corneille","id":"w81568433","at":[49.435849,1.095486]},{"name":"Ponton 107 RG","id":"w1373009901","at":[49.441494,1.072896]},{"name":"Porte Guillaume-Lion, fontaine et ancienne église des Augustins","id":"w64201521","at":[49.437003,1.098436]},{"name":"Promenade du Commandant Charcot","id":"n2399445016","at":[49.438376,1.088756]},{"name":"Quai Cavelier de la Salle","id":"w1378855131","at":[49.437954,1.084266]},{"name":"Quai de la Bourse","id":"w1479504096","at":[49.438349,1.090234]},{"name":"Quai de Paris","id":"w1479504089","at":[49.436668,1.097887]},{"name":"Quai du Havre","id":"w67427681","at":[49.439041,1.087526]},{"name":"Quai Jean Moulin","id":"w25111698","at":[49.436607,1.08906]},{"name":"Quai Pierre Corneille","id":"w1479504088","at":[49.437469,1.094005]},{"name":"Rue du Gros-Horloge","id":"w63204491","at":[49.441624,1.090985]},{"name":"Rue Eau-de-Robec","id":"w64400558","at":[49.44153,1.101277]},{"name":"Rue Saint-Romain","id":"w63420324","at":[49.44089,1.095294]},{"name":"Seine Innopolis","id":"w238996287","at":[49.428589,1.065521]},{"name":"Serre centrale","id":"w65044253","at":[49.422898,1.076823]},{"name":"Serres tropicales","id":"w65037790","at":[49.422014,1.07498]},{"name":"Silo à sucre","id":"w65038549","at":[49.439385,1.060503]},{"name":"Théâtre de la Foudre","id":"w65323393","at":[49.426014,1.063994]},{"name":"Théâtre des Arts","id":"w63210904","at":[49.439624,1.089553]},{"name":"Tour Jeanne d'Arc","id":"w64181280","at":[49.446468,1.094395]},{"name":"Tour Saint-André","id":"w63606072","at":[49.440935,1.089659]},{"name":"Viaduc d’Eauplet","id":"w433093585","at":[49.426564,1.109195]}]
+const find=s=>document.querySelector(s),where=find('select'),picked=find('#picked'),load=find('#load')
+find('#info').onclick=()=>find('dialog').showModal()
+for(const [title,places] of [['Les incontournables',stops.slice(0,5)],['Autres lieux',stops.slice(5)]]){
+ const group=document.createElement('optgroup')
+ group.label=title
+ for(const s of places)group.append(new Option(s.name,s.id))
+ where.append(group)
+}
+function button(title,path,act){
+ const b=document.createElement('button')
+ b.title=title
+ b.setAttribute('aria-label',title)
+ b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+path+'"/></svg>'
+ b.onclick=()=>act(b)
+ find('nav').append(b)
+ return b
+}
+function error(e){console.error(e);load.hidden=false;load.textContent='Impossible d’afficher la carte. Vérifiez votre connexion et la prise en charge de WebGL 2, puis rechargez la page.'}
+mountCity('#city',{place:'fr/rouen',base:'./places',trafficUrl:'./traffic',label:'Carte 3D de Rouen',onError:error,
+onPick(p){
+ const stop=stops.find(s=>s.id===p?.id)
+ const name=stop?.name||p?.facts?.name||p?.business?.name
+ picked.hidden=!name
+ picked.textContent=name||''
+ if(p)where.value=stop?.id||''
+},
+onReady(city){
+ load.hidden=true
+ where.disabled=false
+ const reset=()=>{where.value='';city.select(null);city.reset()}
+ where.onchange=()=>{const s=stops.find(s=>s.id===where.value);if(s)city.show(s);else reset()}
+ button('Vue initiale','M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10',reset)
+ button('Mode nuit','M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z',b=>{
+ const night=b.getAttribute('aria-pressed')!=='true'
+ b.setAttribute('aria-pressed',String(night))
+ city.time(night?'night':'afternoon')
+ }).setAttribute('aria-pressed','false')
+ find('nav').append(document.createElement('hr'))
+ button('Zoom avant','M5 12h14M12 5v14',()=>city.zoom(.7))
+ button('Zoom arrière','M5 12h14',()=>city.zoom(1/.7))
+ button('Tourner','M20 5v6h-6M20 11a8 8 0 1 0-2 7',()=>city.turn())
+ button('Incliner','M2 10l10-6 10 6-10 6zM2 15l10 6 10-6',()=>city.tilt())
+}})
+</script>
+</body>
+</html>

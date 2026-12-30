@@ -1,0 +1,24 @@
+/*! OpenCities © 2026 William Zhu and OpenCities contributors | MIT, see LICENSE.txt | City data ODbL 1.0, see ATTRIBUTION.md */
+import{k as Q,l as Z,m as L}from"./chunk-BND2OSUW.js";import{Ca as J,Fa as F,H as $,Ua as K,W as j,Y as W,ba as X,da as V,qa as Y,ra as q}from"./chunk-EMNBPPX2.js";var ee=280,te=70,G=700,ne=140;function B(f){let a=[],r=[],d=[],v=[];for(let[s,l,o=-1]of f){let u=s.index?s.toNonIndexed():s,c=new W().setStyle(l,$).toArray();a.push(...u.attributes.position.array),r.push(...u.attributes.normal.array);for(let b=0;b<u.attributes.position.count;b++)d.push(...c),v.push(o);s.dispose(),u.dispose()}let p=new V;for(let[s,l,o]of[["position",a,3],["normal",r,3],["aColor",d,3],["aLens",v,1]])p.setAttribute(s,new X(l,o));return p}var oe=`
+  attribute vec3 aColor; attribute float aLens; attribute float aFirst;
+  varying vec3 vColor; varying vec3 vOut; varying float vLens; varying float vFirst; varying float vDist;
+  void main() {
+    vColor = aColor; vLens = aLens; vFirst = aFirst; vOut = mat3(instanceMatrix) * normal;
+    #ifdef USE_INSTANCING_COLOR
+      if (aColor.r > 0.99) vColor = instanceColor;
+    #endif
+    vec4 mv = modelViewMatrix * instanceMatrix * vec4(position, 1.0);
+    vDist = -mv.z; gl_Position = projectionMatrix * mv;
+  }`,re=`
+  uniform vec3 uSun, uBeam, uShade, uHorizon; uniform float uNight, uStorm, uFar, uRound;
+  varying vec3 vColor; varying vec3 vOut; varying float vLens; varying float vFirst; varying float vDist;
+  void main() {
+    vec3 c = vColor * (uShade * 0.8 + uBeam * 0.4 * max(dot(normalize(vOut), uSun), 0.0) * (1.0 - uStorm * 0.75));
+    if (vLens > 2.5) c = mix(c, vec3(1.0, 0.90, 0.68), uNight);
+    else if (vLens > -0.5) {
+      // Red is 0, yellow is 1 and green is 2. One street waits while the other goes.
+      float t = mod(uRound + (vFirst > 0.5 ? 0.0 : ${(L/2).toFixed(1)}), ${L.toFixed(1)}), now = t < ${Q.toFixed(1)} ? 2.0 : t < ${Z.toFixed(1)} ? 1.0 : 0.0;
+      c = abs(vLens - now) < 0.5 ? (vLens < 0.5 ? vec3(1.0, 0.20, 0.14) : vLens < 1.5 ? vec3(1.0, 0.76, 0.18) : vec3(0.24, 0.98, 0.56)) : vColor * 0.35;
+    }
+    gl_FragColor = vec4(mix(c, uHorizon, smoothstep(uFar * 0.32, uFar * 1.25, vDist)), 1.0);
+  }`,ae=(f,a={value:0})=>new K({vertexShader:oe,fragmentShader:re,uniforms:{...f,uRound:a}});function se(f,a,r,d,v=!1){let p=[...f.near(a,r,d)],s=f.crossings(p),l=[];for(let o of p)for(let u of s.get(o.road)??[])for(let c of[-1,1]){let b=u.at-o.from+c*(u.half+3);if(b<0||b>o.long)continue;let T=(v?c:-c)*(o.width/2+.9),w=b-c*.6,x=o.ax+o.dx*w-o.dz*T,y=o.az+o.dz*w+o.dx*T;Math.hypot(x-a,y-r)>d||f.edge(x,y)<.4||l.some(R=>Math.hypot(R.x-x,R.z-y)<2.5)||l.push({x,z:y,turn:Math.atan2(o.dx*c,o.dz*c),first:u.first})}return l}function ie(f,[a,,r,d]){let v=null,p=.6;for(let s of f.near(a,r,d/2+1)){let l=Math.abs(f.away(s,a,r)-d/2);s.width===d&&l<p&&(p=l,v=s)}return v}function fe(f,a,r,d,v,p,s,l,o=!1){let u=(e,n,i,g,E,t)=>new J(e,n,i).translate(g,E,t),c=(e,n)=>new F(n*.7,n,e+.5,7).translate(0,e/2-.25,0),b=(e,n,i)=>[new F(.11,.11,.05,12).rotateX(Math.PI/2).translate(0,e,.19),n,i],T=B([[c(8.1,.09),"#3d4346"],[new F(.17,.2,1.2,8).translate(0,.1,0),"#33383b"],[u(.08,.08,1.5,0,8.08,.7),"#3d4346"],[u(.28,.12,.7,0,8.06,1.5),"#4b5256"],[u(.2,.03,.55,0,7.98,1.5),"#d9d4c4",3]]),w=B([[c(4.4,.08),"#3a3f42"],[u(.36,1.08,.28,0,3.8,.02),"#24282a"],b(4.14,"#8a2d26",0),b(3.8,"#8a6c24",1),b(3.46,"#1f7a4c",2)]),x=B([[c(3.2,.045),"#7d8486"]]),y={value:0},R=ae(d,y),h=[T,w,x].map(e=>{let n=new Y(new Float32Array(G),1),i=new q(e.setAttribute("aFirst",n),R,G);return i.frustumCulled=!1,i.renderOrder=10,i.count=0,f.add(i),{m:i,first:n}}),z=new j,P=(e,n)=>r.floor(e,r.ground(e,n)+.5,n)>r.ground(e,n)+.45||r.push({x:e,y:r.ground(e,n),z:n},.1,2),C,D,M=1/0,U=1/0,O=({m:e,first:n},i,g,E,t)=>{e.count>=G||(z.position.set(i,r.ground(i,g),g),z.rotation.y=E,z.updateMatrix(),n.setX(e.count,Number(t)),e.setMatrixAt(e.count++,z.matrix))};return{round:y,keepClear(e){C=e,M=1/0},named(e){D=e,M=1/0},follow(e,n,i){if(y.value=(y.value+i)%L,Math.hypot(e-M,n-U)<te)return;M=e,U=n;let g=new Set,E=[];for(let t of h)t.m.count=0;v.forEach((t,I)=>{if(Math.hypot(t[0]-e,t[2]-n)>ee)return;let m=ie(a,t),k=m?(t[0]-m.ax)*m.dx+(t[2]-m.az)*m.dz:0,N=m?m.ax+m.dx*k-t[0]:0,A=m?m.az+m.dz*k-t[2]:0,_=Math.hypot(N,A)||1,H=t[0]-N/_*1.5,S=t[2]-A/_*1.5;!m||C&&C.edge(H,S)<.3||a.edge(H,S,m.road)<.3||P(H,S)?g.add(I):(O(h[0],H,S,Math.atan2(N,A),!1),E.push({x:H,z:S,r:.18,tall:8}))});for(let t of o?[]:se(a,e,n,ee,s))(!C||C.edge(t.x,t.z)>=.3)&&!P(t.x,t.z)&&(O(h[1],t.x,t.z,t.turn,t.first),E.push({x:t.x,z:t.z,r:.1,tall:4.4}));for(let t of D?.(e,n,ne)??[])O(h[2],t.x,t.z,0,!1),E.push({x:t.x,z:t.z,r:.06,tall:3.2});for(let{m:t,first:I}of h)t.instanceMatrix.needsUpdate=!0,I.needsUpdate=!0;p(g),l(E)},dispose(){for(let{m:e}of h)e.removeFromParent(),e.dispose(),e.geometry.dispose();R.dispose(),p(new Set)}}}export{B as a,ae as b,fe as c};

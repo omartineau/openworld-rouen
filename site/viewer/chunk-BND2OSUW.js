@@ -1,0 +1,1626 @@
+/*! OpenCities © 2026 William Zhu and OpenCities contributors | MIT, see LICENSE.txt | City data ODbL 1.0, see ATTRIBUTION.md */
+import{P as G,S as I,T as B,Z as q,kb as U,la as $,x as _}from"./chunk-EMNBPPX2.js";var b=(a,r,t,e,o,i,n,f,s)=>({body:a,across:r,along:t,long:e/2,wide:o/2,tall:i*t,front:n*t,rear:f*t,wheel:s*t}),S=[b("saloon",1,1,4.68,1.84,1.46,1.41,1.38,.33),b("hatchback",1,1.05,4.4,1.78,1.5,1.3,1.27,.32),b("hatchback",.96,.95,3.98,1.71,1.5,1.3,1.27,.32),b("pickup",1,1,5.64,2,1.84,1.78,1.68,.4),b("offroad",1,1,4.7,1.92,1.77,1.42,1.39,.375),b("bus",1,1,11.8,2.55,3.2,3.1,2.75,.48)],ne={saloon:[[-2.2,1.01],[-1.8,1.1],[-1.2,1.35],[-.6,1.44],[0,1.45],[.4,1.35],[1,.98],[1.6,.89],[2.2,.7]],hatchback:[[-2.1,.73],[-1.7,1.4],[-.7,1.5],[.1,1.48],[.5,1.35],[1.1,.99],[1.7,.87],[2.1,.5]],pickup:[[-2.6,.9],[-1.2,.9],[-.8,1.67],[0,1.85],[.6,1.8],[1.4,1.23],[2.2,1.16],[2.8,.89]],offroad:[[-2.2,1.39],[-2,1.67],[-.6,1.76],[.2,1.68],[1,1.16],[1.8,1.08],[2.2,.96]],bus:[[-5.8,3.08],[5.6,3.08],[5.8,2.9]]};function ze(a,r,t){if(Math.abs(r)>a.long||Math.abs(t)>a.wide)return null;let e=ne[a.body],o=r/a.along,i=1;for(;i<e.length-1&&o>e[i][0];)i++;let[n,f]=e[i-1],[s,c]=e[i];return(f+(c-f)*Math.max(0,Math.min(1,(o-n)/(s-n))))*a.along}var D={us:[270,370,100,170,35,14],ca:[260,370,140,150,25,14],au:[240,330,210,130,30,14],mx:[340,240,260,80,15,20],br:[300,220,370,50,5,20],cn:[440,330,150,8,7,20],in:[280,220,420,8,12,20],jp:[300,210,410,0,0,15],"":[270,260,380,6,9,20]};D.connector=D.us;function ke(a,r,t){let e=Math.imul(a+1,73856093)^Math.imul(r,19349663)^Math.imul(Math.round(t*1e3),83492791);return e=Math.imul(e^e>>>16,73244475),((e^e>>>16)>>>0)/4294967296}function j(a,r,t){let e=D[a]??D[""],o=t?e.length:e.length-1,i=0;for(let s=0;s<o;s++)i+=e[s];let n=r*i,f=0;for(;f<o-1&&(n-=e[f])>=0;)f++;return f}var C=12.8,Te=a=>a/(a>=C?8:4),le=11,fe=14,V=28,ce=(a,r)=>{let t=(a+(r?0:V/2))%V;return t<le?"green":t<fe?"yellow":"red"},ue=new Set("ag ai au bb bd bm bn bs bt bw cc ck cx cy dm fj fk gb gd gg gy hk id ie im in jm je jp ke ki kn ky lc lk ls mo ms mt mu mv mw my mz na nf np nr nu nz pg pk pn sb sc sg sh sr sz tc th tk tl to tt tv tz ug vc vg vi ws za zm zw".split(" ")),De=a=>ue.has(a.split("/")[0]),Ee=(a,r=!1)=>r?W(W(a,.8,!0),-.2,!0):W(a,.8,!1);function W(a,r,t){let e=new Map,o=new Set,i=[];a.forEach(([,...s],c)=>{for(let u of[`${s[0]},${s[1]}`,`${s[s.length-2]},${s[s.length-1]}`]){let d=e.get(u);d?d.push(c):e.set(u,[c])}});let n=s=>{let c=[];for(let u=s.length-2;u>=0;u-=2)c.push(s[u],s[u+1]);return c},f=(s,c,u=!1)=>{for(;;){let d=s.length,v=s[d-2],l=s[d-1],y=v-s[d-4],p=l-s[d-3],x=null,w=-1,z=r;for(let h of e.get(`${v},${l}`)??[]){if(o.has(h)||a[h][0]!==c)continue;let m=a[h].slice(1),k=(t?!u:m[0]===v&&m[1]===l)?m:n(m);if(k[0]!==v||k[1]!==l)continue;let M=k[2]-v,O=k[3]-l,H=(y*M+p*O)/(Math.hypot(y,p)*Math.hypot(M,O)||1);H>z&&(z=H,x=k,w=h)}if(!x)return s;o.add(w);for(let h=2;h<x.length;h++)s.push(x[h])}};return a.forEach(([s,...c],u)=>{if(o.has(u))return;o.add(u);let d=f(n(f(c,s)),s,!0);i.push([s,...t?n(d):d])}),i}function Ae(a,r){let t=[];for(let e of[...a].sort((o,i)=>o.at-i.at)){let o=t[t.length-1];o&&e.at-e.half-o.to<14?(o.to=Math.max(o.to,e.at+e.half),o.last=e.first):t.push({from:e.at-e.half,to:e.at+e.half,first:e.first,last:e.first})}return t.flatMap(e=>[{at:e.from-8,way:1,first:e.first},{at:e.to+8,way:-1,first:e.last}]).filter(e=>e.at>0&&e.at<r)}function We(a,r,t,e,o,i,n=2.2,f=.95,s=1.4){let c=1/0;for(let u of a){let d=u.x-r,v=u.z-e,l=d*o+v*i,y=Math.abs(d*i-v*o);l>.5&&l<45&&y<f+.25+u.r&&u.y-t<Math.max(2.5,s)&&t-u.y<2.5&&(c=Math.min(c,Math.max(0,l-n-u.r-1.2)))}return c}function Le(a,r){if(a.length!==r.length)return!1;for(let[t,e]of a.entries()){let o=r[t];if(o.kind!==e.kind||o.route!==e.route||o.speed!==e.speed||o.lane!==e.lane||o.total!==e.total||o.points.length!==e.points.length||e.points.some((i,n)=>i.x!==o.points[n].x||i.y!==o.points[n].y||e.heights?.[n]!==o.heights?.[n]))return!1}return a.forEach((t,e)=>{let o=r[e];t.at=o.at,t.now=o.now,o.rolled!==void 0&&(t.rolled=o.rolled,t.brake=o.brake)}),!0}var K=3.5,E=5,L=9,P=a=>S[a.kind]?.long??2.2,F=(a,r)=>P(a)+P(r)+2,R=(a,r,t,e)=>{let o=(r.at-a.at)*t;return o<0||!o&&e?o+a.total:o},Y=a=>{let r=0;for(let t of a)r+=P(t)*2+4.5;return r<a[0].total};function de(a){let r=new Map;for(let t of a){let e=`${t.route}${t.speed>0?"+":"-"}${t.lane??""}`,o=r.get(e);o?o.push(t):r.set(e,[t])}for(let t of r.values())t.sort((e,o)=>e.at*Math.sign(e.speed)-o.at*Math.sign(o.speed));return[...r.values()]}function Fe(a,r){if(a.some(t=>S[t.kind].body==="bus"))for(let t of de(a)){let e=t.length,o=Y(t);if(!(e<2))for(let i=0;i<e;i++){let n=t[i];if(S[n.kind].body!=="bus")continue;let f=t[(i+e-1)%e],s=t[(i+1)%e],c=Math.sign(n.speed);(!o||R(f,n,c,!i)<F(f,n)||R(n,s,c,i+1===e)<F(n,s))&&(n.kind=j(r,n.seed,!1))}}}function Re(a,r,t,e,o){if(!t&&!o)for(let i of a)i.now=Math.min(Math.abs(i.speed),i.now+K*r);else for(let i of e){let{total:n,route:f}=i[0],s=Math.sign(i[0].speed),c=t?.stops[f],u=o?.[f]?.filter(v=>v.way===s&&v.crossing.shut),d=i.length>1&&Y(i);for(let v=0;v<i.length;v++){let l=i[v],y=S[l.kind]?.body==="bus"?Math.min(11,Math.abs(l.speed)):Math.abs(l.speed),p=Math.min(y,l.now+K*r);if(c)for(let h of c){let m=(((h.at-l.at)*s+2.2-P(l))%n+n)%n;h.way!==s||m>60||ce(t.round.value,h.first)==="green"||l.now*l.now/(2*L)>m||(p=Math.min(p,m<.3?0:Math.sqrt(2*E*m)))}if(u)for(let h of u){let m=(((h.at-l.at)*s+2.2-P(l))%n+n)%n;m>60||l.now*l.now/(2*L)>m||(p=Math.min(p,m<.3?0:Math.sqrt(2*E*m)))}l.clear!==void 0&&l.clear<45&&(p=Math.min(p,l.clear<.2?0:Math.sqrt(2*E*l.clear)));let x=1/0;if(d){let h=i[(v+1)%i.length];x=R(l,h,s,v+1===i.length);let m=x-F(l,h);p=Math.min(p,m<0?h.now+2*m:Math.sqrt(h.now*h.now+2*E*m))}let w=Math.min(Math.max(p,l.now-L*1.5*r,0),r?x/r:1/0),z=l.brake??0;l.brake=z+(+(w<.2||l.now-w>r)-z)*Math.min(1,12*r),l.now=w}}for(let i of a)i.at=((i.at+Math.sign(i.speed)*i.now*r)%i.total+i.total)%i.total}var X=2e3,J=`
+  vec3 skyIn(vec3 d) {
+    vec3 c = mix(mix(uHorizon, uMid, smoothstep(0.0, 0.3, d.y)), uSky, smoothstep(0.25, 0.8, d.y) * (1.0 - uStorm));
+    if (uAir > 0.0) c = mix(c, film(textureLod(uDome, vec2(atan(d.z, d.x) * 0.15915494 + 0.5, sqrt(asin(clamp(d.y, 0.0, 1.0)) * 0.63661977)), 0.0).rgb * 0.74), 0.84 * uAir);
+    return c;
+  }
+  // A street or a wall too far or too low to trace.
+  vec3 streetIn(vec3 d) { return mix(uHorizon, uShade * vec3(0.34, 0.35, 0.37), smoothstep(0.0, 0.22, -d.y)); }
+  #ifdef MIRROR
+  /** The roofs from straight above, as depth, and the square they cover: x, z, half its width, and the height of its top. */
+  uniform sampler2D uTops; uniform vec4 uTopsAt;
+  float topOf(vec2 p) {
+    vec2 s = (p - uTopsAt.xy) / uTopsAt.z * 0.5 + 0.5;
+    if (max(abs(s.x - 0.5), abs(s.y - 0.5)) > 0.498) return -1e4;
+    float z = textureLod(uTops, vec2(s.x, 1.0 - s.y), 0.0).r;
+    return z > 0.9999 ? -1e4 : uTopsAt.w - z * ${X.toFixed(1)};
+  }
+  float seedOf(vec2 p) { vec3 q = fract(p.xyx * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+  // floor0 is the height of the street, and fine says whether the windows over there can still be told apart.
+  vec3 mirrored(vec3 from, vec3 d, float floor0, float fine) {
+    vec3 p = from; float gone = 0.0, step0 = 5.0, flat2 = max(length(d.xz), 0.05);
+    bool met = false;
+    for (int i = 0; i < 16; i++) {
+      float go = step0 / flat2;
+      vec3 q = p + d * go;
+      if (q.y < floor0 || (d.y > 0.0 && q.y > uTopsAt.w)) break;
+      if (q.y < topOf(q.xz)) {
+        // Closer in on the wall.
+        vec3 a = p, b = q;
+        for (int k = 0; k < 5; k++) { vec3 m = (a + b) * 0.5; if (m.y < topOf(m.xz)) b = m; else a = m; }
+        p = b; met = true; break;
+      }
+      p = q; gone += go; step0 *= 1.28;
+    }
+    if (!met) {
+      if (d.y >= 0.0) return skyIn(d);
+      // The street, in the shade of its buildings.
+      return streetIn(d);
+    }
+    float e = uTopsAt.z / 1024.0 * 1.5, top = topOf(p.xz + d.xz / flat2 * e);
+    vec2 up = vec2(max(topOf(p.xz + vec2(e, 0.0)), floor0) - max(topOf(p.xz - vec2(e, 0.0)), floor0), max(topOf(p.xz + vec2(0.0, e)), floor0) - max(topOf(p.xz - vec2(0.0, e)), floor0));
+    vec2 side = length(up) > 1.0 ? -normalize(up) : -d.xz / flat2;
+    // Buildings there keep one color each, by their height.
+    float one = seedOf(vec2(floor(max(top, 0.0) * 1.5), 7.0)), row = (p.y - floor0) / 3.6, along = dot(p.xz, vec2(-side.y, side.x)) / 3.2;
+    vec3 wall = mix(vec3(0.42, 0.44, 0.47), vec3(0.74, 0.68, 0.60), one) * (0.8 + 0.3 * seedOf(vec2(one * 91.0, 3.0)));
+    float sharp = fine * (1.0 - smoothstep(120.0, 420.0, length(p - from))), hole = smoothstep(0.22, 0.3, fract(row)) * smoothstep(0.2, 0.28, fract(along)) * step(row, 400.0);
+    float sun = max(dot(vec3(side.x, 0.0, side.y), uSun), 0.0) * (1.0 - uStorm * 0.75);
+    vec3 c = wall * (uShade * 0.9 + uBeam * sun * 0.7);
+    c = mix(c, mix(uShade * vec3(0.16, 0.20, 0.25), skyIn(normalize(vec3(side.x, 0.5, side.y))), 0.3), mix(0.42, hole * 0.62, sharp));
+    c += vec3(1.0, 0.76, 0.46) * uNight * 0.7 * mix(0.12, hole * step(0.68, seedOf(vec2(floor(row), floor(along)))), sharp);
+    c *= mix(0.7, 1.0, smoothstep(0.0, 14.0, p.y - floor0));
+    return mix(c, airAt(normalize(vec3(d.x, 0.0, d.z))), smoothstep(100.0, 1400.0, length(p - from)) * 0.7);
+  }
+  #endif
+`;function Ne(a,r,t){let e=0;for(let n of a)n.boundingBox||n.computeBoundingBox(),e=Math.max(e,n.boundingBox.max.y);e+=10;let o=new U(-r,r,r,-r,0,X);o.position.set(0,e,0),o.up.set(0,0,-1),o.lookAt(0,e-1,0),o.updateMatrixWorld();let i=new q;for(let n of a){let f=new $(n,t);f.frustumCulled=!1,i.add(f)}return{camera:o,only:i,square:new I(0,0,r,e)}}var Oe=["near","mid","far"],He=(a,r)=>{let t=(Math.imul(a,73856093)^Math.imul(r,19349663))>>>0;return Math.fround(t*.137%1)};var N=`
+  uniform sampler2D uDome;
+  /** How far the drawn sky shows: 0 before it has loaded, and in a storm. */
+  uniform float uAir;
+  vec3 film(vec3 x) {
+    vec3 c = clamp(x * (2.51 * x + .03) / (x * (2.43 * x + .59) + .14), 0., 1.);
+    return mix(12.92 * c, 1.055 * pow(c, vec3(1. / 2.4)) - .055, step(.0031308, c));
+  }
+  vec3 airAt(vec3 d) {
+    // The lowest row of the drawn sky is the horizon all around, without clouds. By night and with a low sun, the city's own color leads.
+    vec3 c = uHorizon;
+    float high = smoothstep(.08, .35, uDisc.y);
+    if (uAir > 0.) c = mix(c, film(textureLod(uDome, vec2(atan(d.z, d.x) * .15915494 + .5, 0.), 0.).rgb * .74), mix(.25, .6, high * (1. - min(uNight * 4., 1.))) * uAir);
+    // Air glows most where someone looks toward the sun, and a low sun leaves it orange.
+    return c + (1. - min(c, 1.)) * uGlare * mix(uHorizon, vec3(1.), high) * pow(max(dot(d, uDisc), 0.), 6.) * mix(.25, .45, high) * uAir;
+  }
+`,Z=`
+  uniform sampler2D uNextDome;
+  uniform float uBlend;
+  uniform mat3 uEquator;
+  float grain(vec2 p) {
+    vec3 q = fract(p.xyx * .1031);
+    q += dot(q, q.yzx + 33.33);
+    return fract((q.x + q.y) * q.z);
+  }
+  float mist(vec2 p) {
+    vec2 i = floor(p), f = fract(p);
+    f *= f * (3. - 2. * f);
+    return mix(mix(grain(i), grain(i + vec2(1, 0)), f.x),
+               mix(grain(i + vec2(0, 1)), grain(i + 1.), f.x), f.y);
+  }
+  vec3 drawnSky(vec3 d, vec3 gradient, vec3 stars, float sun, float dusk) {
+    vec2 at = vec2(atan(d.z, d.x) * .15915494 + .5, sqrt(asin(clamp(d.y, 0., 1.)) * .63661977));
+    vec4 sky = mix(textureLod(uDome, at, 0.), textureLod(uNextDome, at, 0.), uBlend);
+    float veil = sky.a;
+    if (sun > .9) {
+      float a = degrees(acos(min(sun, 1.)));
+      float disc = 1. - smoothstep(.34, .42, a);
+      float halo = .04 / (a * a + .5) * (1. - smoothstep(5., 30., a));
+      sky.rgb += uGlare * (1. - uNight) * 100. * veil * (disc + halo);
+    }
+    vec3 c = mix(gradient, film(sky.rgb * .74), .84);
+    if (dusk > 0.) {
+      vec3 p = uEquator * d;
+      float band = exp(-9. * abs(dot(p, vec3(-.867666, -.198076, .455984))));
+      vec2 q = (p.xy + p.z * vec2(.4, .8)) * 11.;
+      float m = .55 * mist(q) + .3 * mist(q * 2.) + .15 * mist(q * 4.);
+      c += (stars + vec3(.55, .6, .8) * band * m * m * .22 * dusk * smoothstep(.04, .28, d.y)) * veil;
+      c += uGlare * pow(sun, 180.) * .45 * veil;
+      c = mix(c, vec3(.93, .94, .90), smoothstep(.99972, .9998, sun) * dusk * veil);
+    }
+    return c;
+  }
+`;function ve(){return{uDome:{value:null},uNextDome:{value:null},uBlend:{value:0},uDrawn:{value:0},uEquator:{value:new G}}}function Ge(){let a,r=s=>{if(a!==void 0)return a;if(!s.extensions.has("EXT_color_buffer_float")&&!s.extensions.has("EXT_color_buffer_half_float"))return a=!1;let c=new B(4,4,{type:_,depthBuffer:!1}),u=s.getRenderTarget(),d=s.getContext();return s.setRenderTarget(c),a=d.checkFramebufferStatus(d.FRAMEBUFFER)===d.FRAMEBUFFER_COMPLETE,s.setRenderTarget(u),c.dispose(),a||console.warn("Half-float sky target unavailable; keeping the gradient."),a},t=ve(),e="afternoon",o=!1,i=!1,n;function f(){n?.dispose(),n=void 0,o=!1,t.uDrawn.value=0,t.uDome.value=t.uNextDome.value=null}return{uniforms:t,check:r,set(s){e=s},update(s,c,u,d,v){if(n)return n.update(e,c,u);o||i||(o=!0,r(s)&&(s.domElement.addEventListener("webglcontextrestored",f),import("./heaven-V6OISUVA.js").then(({heaven:l})=>{i||n||(n=l(s,t,d,v))}).catch(l=>console.warn("Could not load the sky; keeping the gradient.",l))))},dispose(s){i=!0,s.domElement.removeEventListener("webglcontextrestored",f),f()}}}var je={sky:"#4a80b4",mid:"#9dbfd6",horizon:"#ecdcc6",storm:"#a3abb4",water:"#3d6278",sand:"#e0d3b5"},Ve=[-.62,.6,.5],te=`
+  uniform vec3 uSun; uniform vec3 uDisc; uniform vec3 uBeam; uniform vec3 uShade; uniform vec3 uGround; uniform vec3 uGlare; uniform float uDark; uniform float uNight;
+`,g=`
+  ${te}
+  uniform vec3 uHorizon; uniform vec3 uMid;
+  uniform float uFar;
+  uniform float uSnow;
+  ${N}
+  /** Puts the air in front of a color. d: how deep it lies in the picture, at: where it is. Everything outdoors ends with this, so it also gives shade a cooler and sunlight a warmer tone. After Jetpack City, see DATA-LICENSE.md. */
+  vec3 haze(vec3 c, float d, vec3 at) {
+    float g = dot(c, vec3(0.3, 0.59, 0.11)), day = 1.0 - uNight;
+    c = mix(c, c * c * (3.0 - 2.0 * c), 0.22 * day * step(g, 1.0));
+    c *= mix(vec3(1.0), mix(vec3(0.95, 1.0, 1.05), vec3(1.03, 1.0, 0.95), smoothstep(0.08, 0.6, g)), day * (0.3 + 0.7 * uAir));
+    vec3 way = at - cameraPosition; float t = max(length(way), 0.001); way /= t;
+    // Air is thickest near the ground, so towers rise out of it. This is the mean along the line of sight.
+    float a = max(cameraPosition.y, 0.0) / 140.0, b = max(at.y, 0.0) / 140.0, low = abs(b - a) < 0.01 ? exp(-a) : (exp(-a) - exp(-b)) / (b - a);
+    float much = mix(1.7, 1.2, min(uNight * 4.0, 1.0)) * max(t / uFar - 0.2, 0.0) * (0.45 + 0.9 * low);
+    // Blue light is scattered most, so far things turn blue first.
+    vec3 through = exp(-much * vec3(0.86, 1.0, 1.2)), air = airAt(way);
+    vec3 blue = mix(air, uMid, 0.6 * exp(-much) * uAir * (1.0 - 0.7 * max(dot(way, uDisc), 0.0)));
+    return mix(c * through + blue * (1.0 - through), air, smoothstep(uFar * 0.5, uFar * 1.25, d));
+  }
+`,A=`
+  #ifdef PHOTO
+  uniform sampler2D uPhotoNear; uniform sampler2D uPhotoMid; uniform sampler2D uPhotoFar; uniform float uPhoto; uniform float uTown; uniform float uOpen; uniform vec3 uWidth; uniform vec2 uNearAt; uniform vec2 uMidAt;
+  #ifdef STREAMED_SCENERY
+    uniform sampler2D uPhotoAtlas; uniform sampler2D uPhotoLookup; uniform vec3 uPhotoGrid; uniform float uPhotoLookupSize;
+    vec3 photoAt(sampler2D base, vec2 uv, float grid, float band) {
+      vec2 point = vec2(uv.x, 1.0 - uv.y) * grid;
+      vec2 cell = floor(point);
+      if (min(cell.x, cell.y) >= 0.0 && max(cell.x, cell.y) < grid) {
+        vec2 address = (cell + vec2(0.5, band * uPhotoLookupSize + 0.5)) / vec2(uPhotoLookupSize, 3.0 * uPhotoLookupSize);
+        float slot = floor(texture2D(uPhotoLookup, address).r * 255.0 + 0.5) - 1.0;
+        if (slot >= 0.0) {
+          const float columns = ${4}.0, stride = ${260}.0;
+          vec2 start = vec2(mod(slot, columns), floor(slot / columns)) * stride + ${2}.0;
+          return texture2D(uPhotoAtlas, (start + fract(point) * ${256}.0) / (columns * stride)).rgb;
+        }
+      }
+      return texture2D(base, uv).rgb;
+    }
+  #endif
+  #ifdef TILED
+  // On the shared map each tile has one photo: its west and north edge, then how wide and deep it is.
+  uniform sampler2D uPhotoTile; uniform vec4 uTile;
+  vec2 onTile(vec2 at) { return vec2((at.x - uTile.x) / uTile.z, 1.0 - (at.y - uTile.y) / uTile.w); }
+  vec3 fromAbove(vec2 at) { return texture2D(uPhotoTile, onTile(at)).rgb; }
+  #else
+  vec3 fromAbove(vec2 at) {
+    vec2 to = vec2(at.x, -at.y);
+    vec2 mid = to - uMidAt, near = to - uNearAt;
+    float outMid = max(abs(mid.x), abs(mid.y)), outNear = max(abs(near.x), abs(near.y));
+    #ifdef STREAMED_SCENERY
+    vec3 c = photoAt(uPhotoFar, to / (2.0 * uWidth.z) + 0.5, uPhotoGrid.z, 2.0);
+    c = mix(c, photoAt(uPhotoMid, mid / (2.0 * uWidth.y) + 0.5, uPhotoGrid.y, 1.0), 1.0 - smoothstep(0.86 * uWidth.y, 0.993 * uWidth.y, outMid));
+    return mix(c, photoAt(uPhotoNear, near / (2.0 * uWidth.x) + 0.5, uPhotoGrid.x, 0.0), 1.0 - smoothstep(0.833 * uWidth.x, 0.992 * uWidth.x, outNear));
+    #else
+    vec3 c = texture2D(uPhotoFar, to / (2.0 * uWidth.z) + 0.5).rgb;
+    c = mix(c, texture2D(uPhotoMid, mid / (2.0 * uWidth.y) + 0.5).rgb, 1.0 - smoothstep(0.86 * uWidth.y, 0.993 * uWidth.y, outMid));
+    return mix(c, texture2D(uPhotoNear, near / (2.0 * uWidth.x) + 0.5).rgb, 1.0 - smoothstep(0.833 * uWidth.x, 0.992 * uWidth.x, outNear));
+    #endif
+  }
+  #endif
+  #endif
+`,pe=`
+  vec3 skylight(vec3 n) {
+    vec2 sunny = uDisc.xz / max(length(uDisc.xz), 0.001);
+    return mix(vec3(0.46, 0.51, 0.60), vec3(0.62, 0.67, 0.75), 0.5 + 0.5 * n.y) * mix(vec3(1.0), mix(vec3(0.90, 0.96, 1.05), vec3(1.10, 1.03, 0.95), 0.5 + 0.5 * dot(n.xz, sunny)), (1.0 - uNight) * uAir);
+  }
+`,T=`
+  #ifdef PHOTO
+  uniform sampler2D uSunMap; uniform mat4 uSunView; uniform float uShaded;
+  #ifdef HILLS
+  // On slopes, shadows can't be flattened onto the ground, so a second, wider map carries them to the edge of the city.
+  uniform sampler2D uWideMap; uniform mat4 uWideView;
+  float wide(vec3 p) {
+    vec3 s = (uWideView * vec4(p, 1.0)).xyz * 0.5 + 0.5;
+    if (max(abs(s.x - 0.5), abs(s.y - 0.5)) > 0.495) return 1.0;
+    vec2 size = vec2(textureSize(uWideMap, 0)), at = s.xy * size - 0.5, f = fract(at);
+    float open = 0.0;
+    for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) open += (i == 0 ? 1.0 - f.x : f.x) * (j == 0 ? 1.0 - f.y : f.y) * step(s.z - 0.0002, texture2D(uWideMap, (floor(at) + 0.5 + vec2(float(i), float(j))) / size).r);
+    return open;
+  }
+  #endif
+  float reached(vec3 p, vec3 n) {
+    vec3 s = (uSunView * vec4(p + n * 1.6, 1.0)).xyz * 0.5 + 0.5;
+    float edge = max(abs(s.x - 0.5), abs(s.y - 0.5));
+    #ifdef HILLS
+    if (uShaded < 0.5) return 1.0;
+    float past = edge > 0.42 ? wide(p + n * 1.6) : 1.0;
+    if (edge > 0.495) return past;
+    #else
+    float past = 1.0;
+    if (uShaded < 0.5 || edge > 0.495) return 1.0;
+    #endif
+    float open = 0.0;
+    // The outer samples count by how far the spot sits into its cell, so an edge is a smooth line instead of steps.
+    vec2 size = vec2(textureSize(uSunMap, 0)), at = s.xy * size - 0.5, f = fract(at);
+    for (int i = -1; i <= 2; i++) for (int j = -1; j <= 2; j++) open += (i == -1 ? 1.0 - f.x : i == 2 ? f.x : 1.0) * (j == -1 ? 1.0 - f.y : j == 2 ? f.y : 1.0) * step(s.z - 0.0002, texture2D(uSunMap, (floor(at) + 0.5 + vec2(float(i), float(j))) / size).r);
+    return mix(open / 9.0, past, smoothstep(0.42, 0.495, edge));
+  }
+  #endif
+`,Ke=`
+  attribute vec2 aWall; // window bays along the wall, meters up (up is -1 on roofs)
+  attribute vec4 aTurn; attribute vec2 aLow; // which way it faces, with what is known (0 to 3) and the facade in one number, then seed and height in meters
+  #ifdef PAINT
+  attribute vec4 aPaint; flat varying vec3 vPaint; // its real color, or below 0 when nobody recorded one, which the fourth number of aPaint says
+  #ifdef SURFACES
+  uniform bool uPainted;
+  #endif
+  #endif
+  varying vec2 vWall; flat varying vec4 vBuild; varying vec3 vNormal2; varying vec3 vPos; varying float vDist;
+  void main() {
+    vWall = aWall; vPos = position;
+    float both = floor(aTurn.w * 32767.0 + 0.5), known = floor(both / 8.0);
+    vBuild = vec4(aLow.x, known, both - known * 8.0, aLow.y); vNormal2 = aTurn.xyz;
+    #ifdef PAINT
+    vPaint = aPaint.a > 0.5 ? aPaint.rgb : vec3(-1.0);
+    #ifdef SURFACES
+    if (!uPainted) vPaint = vec3(-1.0);
+    #endif
+    #endif
+    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    vDist = -mv.z;
+    gl_Position = projectionMatrix * mv;
+  }
+`,Ye={punched:0,glass:1,ribbon:2,piers:3,plant:4,plain:5,lit:6,flood:7},Xe=`
+  #ifdef MODEL
+  #define ROOF 0.25
+  #else
+  #define ROOF 0.9
+  #endif
+  ${g}
+  ${A}
+  ${T}
+  ${pe}
+  uniform vec3 uTone[4]; uniform float uHelp; uniform float uShow; uniform vec3 uWalls[6]; uniform vec3 uRoofs[3]; uniform float uStorm; uniform float uHours; uniform vec3 uSky;
+  ${J}
+  // The shared map draws many places at once, so it has no style of its own.
+  #ifdef TILED
+  #define uDistrict (-1.0)
+  #else
+  uniform float uDistrict;
+  #endif
+  varying vec2 vWall; flat varying vec4 vBuild; varying vec3 vNormal2; varying vec3 vPos; varying float vDist;
+  uniform vec4 uFront; // inset, sill, frame contrast, brick threshold
+  #ifdef SURFACES
+  uniform sampler2D uSurfaces;
+  uniform bool uSurfacesReady;
+  // Project onto the face in meters, not window bays. The second axis runs up the roof slope.
+  vec2 surface(vec3 n, bool roof, float tall, vec3 paint, vec3 dx, vec3 dy, vec3 eye, float sun) {
+    bool tiles = roof && abs(n.y) < 0.99;
+    bool brick = !roof && tall < 40.0 && paint.r > uFront.w * paint.b && paint.r < 0.7;
+    bool concrete = roof || tall > 40.0 || paint.r < 1.1 * paint.b;
+    vec2 size = tiles ? vec2(2.0) : brick ? vec2(1.2, 0.825) : concrete ? vec2(3.0, 2.1) : vec2(2.0);
+    vec3 across = roof && !tiles ? vec3(1.0, 0.0, 0.0) : normalize(vec3(n.z, 0.0, -n.x));
+    mat2x3 axes = mat2x3(across / size.x, cross(n, across) / size.y);
+    vec2 uv = vPos * axes, du = dx * axes, dv = dy * axes;
+    vec4 sampleHere = textureGrad(uSurfaces, uv, du, dv);
+    float grain = (tiles ? sampleHere.a : brick ? sampleHere.r : concrete ? sampleHere.b : sampleHere.g) - 128.0 / 255.0;
+    float light = 0.0;
+    if (vDist < 85.0 && sun > 0.0 && uNight < 1.0) {
+      // Estimate relief along the sun with one nearby sample at the same mip level.
+      vec4 sampleSun = textureGrad(uSurfaces, uv + 0.025 * (uSun * axes), du, dv);
+      float toward = (tiles ? sampleSun.a : brick ? sampleSun.r : concrete ? sampleSun.b : sampleSun.g) - 128.0 / 255.0;
+      float depth = tiles ? 0.65 : brick ? 0.55 : concrete ? 0.28 : 0.18;
+      float slope = clamp((grain - toward) * depth, -0.16, 0.16);
+      // Tile catches a tighter highlight than rough masonry. Dark joints stay matte.
+      float shine = tiles ? 0.09 : brick ? 0.012 : concrete ? 0.025 : 0.04;
+      float glint = pow(max(dot(reflect(-eye, n), uSun), 0.0), tiles ? 16.0 : 4.0);
+      light = (slope + shine * glint * (1.0 + 2.0 * grain)) * sun * (1.0 - uNight) * (1.0 - smoothstep(25.0, 85.0, vDist));
+    }
+    return vec2(grain, light);
+  }
+  #endif
+  #ifdef PAINT
+  flat varying vec3 vPaint;
+  #endif
+  float hash(vec3 p) { return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
+  // How much of a pixel this wide falls between a and b in each repeat. Far away it settles on the average, so walls never shimmer.
+  float upTo(float x, float a, float b) { return floor(x) * (b - a) + clamp(fract(x) - a, 0.0, b - a); }
+  // Two neighboring bands share both pixel endpoints and the center cut.
+  vec2 adjacent(float x, float split, float end, float w) {
+    w=max(w,.001);
+    vec2 p=x+vec2(-.5,.5)*w;
+    vec2 lo=min(fract(p),vec2(split));
+    vec2 hi=clamp(fract(p)-split,0.,end-split);
+    return ((floor(p.y)-floor(p.x))*vec2(split,end-split)+vec2(lo.y-lo.x,hi.y-hi.x))/w;
+  }
+  float band(float x, float a, float b, float w) { w = max(w, 0.001); return (upTo(x + w * 0.5, a, b) - upTo(x - w * 0.5, a, b)) / w; }
+  // Soft uneven patches, one to a unit.
+  float mottle(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hash(vec3(i, 1.0)), hash(vec3(i + vec2(1.0, 0.0), 1.0)), f.x), mix(hash(vec3(i + vec2(0.0, 1.0), 1.0)), hash(vec3(i + 1.0, 1.0)), f.x), f.y); }
+  void main() {
+    float seed = vBuild.x, kind = vBuild.y, facade = vBuild.z, tall = vBuild.w;
+    vec3 n = normalize(vNormal2), eye = normalize(cameraPosition - vPos);
+    bool roof = vWall.y < 0.0;
+    // The back of a parapet, seen across the roof.
+    bool inner = !roof && dot(n, eye) < 0.0;
+    if (inner) n = -n;
+    // The dirt, rubble and steel of a building site, see YARD in models.ts.
+    bool yard = roof && vWall.x < -1.5;
+    float sun = max(dot(n, uSun), 0.0) * (1.0 - uStorm * 0.75), open = 1.0;
+    #ifdef PHOTO
+    if (sun > 0.0) { open = reached(vPos, n); sun *= open; }
+    #endif
+    float pick = hash(vec3(seed, 1.7, 4.2));
+    vec3 paint = roof ? uRoofs[0] : uWalls[0];
+    if (roof) { for (int i = 1; i < 3; i++) if (pick * 3.0 >= float(i)) paint = uRoofs[i]; }
+    else { for (int i = 1; i < 6; i++) if (pick * 6.0 >= float(i)) paint = uWalls[i]; }
+    paint *= 0.93 + 0.14 * hash(vec3(seed, 8.1, 2.6));
+    // Towers are mostly stone, concrete and metal, rarely brick.
+    if (!roof) paint = mix(paint, vec3(1.03, 1.0, 0.95) * (dot(paint, vec3(0.3, 0.59, 0.11)) * 0.7 + 0.2), smoothstep(40.0, 75.0, tall) * 0.8);
+    if (facade > 3.5 && facade < 4.5) paint = vec3(0.60, 0.61, 0.62) * (0.85 + 0.3 * pick);
+    bool known = false;
+    #ifdef PAINT
+    known = vPaint.x >= 0.0;
+    // Recorded colors are often stronger than the real thing.
+    if (known) paint = mix(vPaint, vec3(dot(vPaint, vec3(0.3, 0.59, 0.11))), 0.25);
+    #endif
+
+    vec3 glass = vec3(0.0);
+    float pane = 0.0, lamp = 0.0, gloss = 0.0;
+    vec3 seen = vec3(0.0);
+    #ifdef SURFACES
+    // Kind 3 includes contributed sections in the same mesh as ordinary buildings.
+    vec3 dx = dFdx(vPos), dy = dFdy(vPos);
+    float grain = 1.0, relief = 0.0;
+    if (uSurfacesReady && vDist < 220.0 && kind < 2.5 && facade < 3.5 && (roof || facade < 0.5 || facade > 1.5)) {
+      float strength = 1.0 - smoothstep(45.0, 220.0, vDist);
+      vec2 material = surface(n, roof, tall, paint, dx, dy, eye, sun);
+      grain += strength * material.x;
+      relief = material.y;
+    }
+    if (!roof) paint *= grain;
+    #endif
+    if (roof) {
+      float pictured = 0.0;
+      #ifdef PHOTO
+      // Low roofs show the real one. Photos lean on tall buildings, so those keep a typical roof.
+      if (!known && facade < 3.5 && n.y > ROOF) {
+        pictured = uPhoto * (1.0 - smoothstep(26.0, 48.0, tall));
+        paint = mix(paint, fromAbove(vPos.xz), pictured * uTown * 0.92);
+      }
+      #endif
+      if (!known && uDistrict>=0.0 && facade<3.5){
+        vec3 zinc=uDistrict==2.0?vec3(.36,.45,.56):uDistrict==3.0?vec3(.32,.36,.40):vec3(.53,.50,.46);
+
+        bool euro=uDistrict>1.5;
+        float course=dot(vPos.xz,pick>.5?vec2(.91,.41):vec2(-.41,.91))/(euro?.75:2.4);
+        float blur=fwidth(course);
+        float roofSeam=band(course,.0,.055,blur)-band(course,.055,.125,blur);
+        float fade=1.0-smoothstep(.3,1.0,blur);
+        // Only for roofs that the photo doesn't show, so real colors stay.
+        paint=mix(paint,zinc*(.70+.56*pick),(euro?.75:.33)*(1.0-pictured));
+        paint*=1.0+.45*roofSeam*fade;
+        if(!euro)paint*=1.0-.11*band(vPos.z*.33,0.,.06,fwidth(vPos.z*.33))*fade;
+      }
+      // Weathering, which fades before it could shimmer.
+      float close = 1.0 - smoothstep(500.0, 1800.0, vDist);
+      paint *= 1.0 + close * (facade > 2.5 && facade < 3.5 ? 0.0 : 0.045) * sin(vPos.x * 0.31 + 2.0 * sin(vPos.z * 0.17 + seed)) * sin(vPos.z * 0.27 + seed);
+      #ifndef MODEL
+      // A pitched roof is laid in rows of tiles up its slope, or in long sheets when it is pale metal, with a ridge along the top and a gutter at its foot. Each fades before it could shimmer.
+      float below = vWall.x, above = -1.0 - vWall.y;
+      if (below + above > 0.7 && n.y > 0.5 && n.y < 0.975 && tall < 30.0) {
+        float lean = sqrt(1.0 - n.y * n.y), across = dot(vPos.xz, normalize(vec2(-n.z, n.x)));
+        vec2 at = vec2(across, above / lean), px = fwidth(at);
+        float size = max(px.x, px.y);
+        if (min(paint.r, min(paint.g, paint.b)) > 0.5) {
+          paint *= 1.03 - 0.2 * band(at.x / 0.9, 0.0, 0.12, px.x / 0.9);
+          #ifdef SURFACES
+          grain = 1.0;
+          relief = 0.0;
+          #endif
+        }
+        else {
+          float row = at.y / 0.36, line = at.x / 0.3 + 0.5 * mod(floor(row), 2.0), one = hash(vec3(floor(line), floor(row), seed)), some = hash(vec3(floor(at.x / 1.5), floor(at.y / 1.08), seed));
+          paint *= 1.07 - 0.26 * band(row, 0.0, 0.27, px.y / 0.36);
+          paint *= 1.0 - 0.16 * band(line, 0.0, 0.16, px.x / 0.3) * (1.0 - smoothstep(0.08, 0.2, size));
+          paint *= 1.0 + 0.17 * (one - 0.5) * (1.0 - smoothstep(0.1, 0.3, size)) + 0.09 * (some - 0.5) * (1.0 - smoothstep(0.4, 1.1, size));
+        }
+        float edge = max(px.y, 0.03), shown = 1.0 - smoothstep(0.5, 1.6, size);
+        paint *= 1.0 + 0.22 * shown * (1.0 - smoothstep(0.24, 0.24 + edge, below / lean)) - 0.16 * shown * smoothstep(0.24, 0.24 + edge, below / lean) * (1.0 - smoothstep(0.34, 0.34 + edge * 1.5, below / lean));
+        paint = mix(paint, vec3(0.42, 0.43, 0.44), 0.75 * shown * (1.0 - smoothstep(0.13, 0.13 + edge, at.y)));
+      }
+      #endif
+      // The underside of the eaves.
+      if (dot(n, eye) < 0.0) {
+        paint *= 0.55;
+        #ifdef SURFACES
+        relief = 0.0;
+        #endif
+      }
+      #ifdef SURFACES
+      else paint *= grain;
+      #endif
+      if (yard) {
+        // People and trucks churn the snow on a building site, so mud shows in patches and a few wheel tracks, and it slides off steep heaps.
+        vec2 at = vPos.xz, way = at + 3.0 * sin(at.yx * 0.06 + seed);
+        float worn = smoothstep(0.42, 0.78, 0.62 * mottle(at / 9.0) + 0.38 * mottle(at / 2.6 + 7.0)), w = fwidth(way.x) / 17.0;
+        float ruts = (band(way.x / 17.0, 0.30, 0.335, w) + band(way.x / 17.0, 0.42, 0.455, w)) * (0.35 + 0.65 * mottle(at / 4.0 + 31.0));
+        float cover = 0.86 * (1.0 - 0.7 * max(worn, 0.8 * ruts)) * smoothstep(0.3, 0.95, n.y);
+        paint = mix(paint, mix(paint * 0.62, vec3(0.90, 0.92, 0.95), cover), uSnow);
+      } else paint = mix(paint, vec3(1.14, 1.13, 1.12), uSnow * 0.92);
+    } else if (inner) paint *= 0.9;
+    else if (facade > 3.5) {
+      float w = fwidth(vWall.y / 0.6);
+      if (facade < 4.5) paint *= 1.0 - 0.3 * band(vWall.y / 0.6, 0.0, 0.45, w);
+    } else {
+      // Taller buildings have a higher ground floor. The rest divides into whole floors under the parapet.
+      float base = tall > 12.0 ? 4.6 : 0.0, top = tall > 7.0 ? 1.2 : 0.3;
+      float span = max(2.6, tall - base - top), floors = max(1.0, floor(span / 3.5 + 0.5));
+      vec2 at = vec2(vWall.x, (vWall.y - base) / span * floors);
+      vec2 px = fwidth(at);
+      float near = 1.0 - smoothstep(0.35, 0.9, max(px.x, px.y));
+      vec4 hole = facade < 0.5 ? vec4(0.27, 0.73, 0.28, 0.80) : facade < 1.5 ? vec4(0.035, 0.965, 0.0, 1.0) : facade < 2.5 ? vec4(0.02, 0.98, 0.36, 0.86) : vec4(0.2, 0.8, 0.0, 1.0);
+      float body = smoothstep(-0.02, 0.02, at.y) * (1.0 - smoothstep(floors - 0.02, floors + 0.02, at.y));
+      // The style's own wall colors come first, so the depth around each window takes them too.
+      vec3 limestone=vec3(.89,.825,.70);
+      if(!known && uDistrict>=0.0){
+        if(uDistrict==2.0) paint=mix(paint,limestone,.53);
+        if(uDistrict==3.0) paint=mix(paint,pick<.32?vec3(.58,.32,.23):limestone,.58);
+        if(uDistrict==1.0 && tall<49.0) paint=mix(paint,vec3(.64,.32,.215),.46);
+      }
+      // How much of each window is left for the style to draw. Separate windows already have their own frame, sill and depth.
+      float plainWindow = 1.0;
+      #if defined(SURFACES) || defined(TILED)
+      bool separate = kind < 2.5 && facade < 0.5 && tall < 40.0;
+      float local = 1.0 - smoothstep(24.0, 40.0, tall);
+      if (separate) {
+        plainWindow = 1.0 - local;
+        float inset = uFront.x + (pick - 0.5) * 0.06;
+        hole = mix(hole, vec4(inset, 1.0 - inset, uFront.y, 0.82), local);
+      }
+      #endif
+      pane = band(at.x, hole.x, hole.y, px.x) * band(at.y, hole.z, hole.w, px.y) * body;
+
+      // Behind the reflection, glass is dark and a little colored.
+      float tint = hash(vec3(seed, 5.3, 9.4));
+      glass = tint < 0.35 ? vec3(0.21, 0.29, 0.36) : tint < 0.6 ? vec3(0.23, 0.30, 0.31) : tint < 0.8 ? vec3(0.17, 0.20, 0.24) : vec3(0.34, 0.44, 0.52);
+      if (known && facade > 0.5 && facade < 1.5) glass = mix(glass, paint * vec3(0.56, 0.64, 0.70), 0.75);
+      vec2 cell = floor(at);
+      float odd = hash(vec3(cell, seed));
+      // It mirrors the sky and the street, most at a glancing angle. No two panes hang quite straight, so each shows its own piece.
+      bool front = facade > 0.5 && facade < 1.5;
+      float graze = pow(1.0 - max(dot(n, eye), 0.0), 4.0);
+      vec3 over2 = vec3(-n.z, 0.0, n.x), lean = vec3(odd - 0.5, hash(vec3(cell, seed + 1.0)) - 0.5, 0.0) * (front ? 0.014 : 0.03);
+      lean.xy += (fract(at) - 0.5) * (front ? 0.01 : 0.02);
+      vec3 out2 = reflect(-eye, normalize(n + (over2 * lean.x + vec3(0.0, lean.y, 0.0)) * near));
+      // The search for buildings is the dear part, so it stops where windows get too small to show them: sooner for ordinary windows.
+      float traced = 0.0;
+      #ifdef MIRROR
+      if (pane > 0.02) traced = 1.0 - (front ? smoothstep(400.0, 700.0, vDist) : smoothstep(150.0, 300.0, vDist));
+      if (traced > 0.0) seen = mirrored(vPos + n * 0.5, out2, vPos.y - vWall.y, 1.0 - smoothstep(180.0, 450.0, vDist));
+      #endif
+      if (traced < 1.0) seen = mix(out2.y > 0.0 ? skyIn(out2) : streetIn(out2), seen, traced);
+      // Coated glass keeps the reds for itself, less so when the light itself is red.
+      if (front) seen *= mix(vec3(1.0), vec3(0.80, 0.96, 1.12), 0.8 * uAir * smoothstep(0.1, 0.4, uDisc.y));
+      gloss = (front ? 0.5 : 0.3) + (front ? 0.45 : 0.5) * graze + (odd - 0.5) * 0.1 * near;
+      seen += uGlare * vec3(1.0, 0.965, 0.933) * pow(max(dot(reflect(-eye, n), normalize(uDisc * vec3(1.0, 0.8333, 1.0))), 0.0), 10.0) * 0.35 * (1.0 - uStorm);
+      // The slab edge behind the glass, at every floor.
+      if (facade > 0.5 && facade < 1.5) glass *= 1.0 - 0.3 * band(at.y, 0.0, 0.24, px.y);
+      if (facade > 2.5) glass = mix(glass, paint * 0.62, band(at.y, 0.0, 0.32, px.y));
+      // Blinds drawn in some windows, and a lamp on in a few.
+      vec2 within = fract(at);
+      if (hash(vec3(cell.yx, seed + 6.0)) > 0.72) glass = mix(glass, vec3(0.70, 0.68, 0.63), near * (facade > 0.5 && facade < 1.5 ? 0.2 : 0.45) * smoothstep(0.5, 0.54, within.y));
+      if (hash(vec3(cell.yx, seed + 3.0)) > 0.982) glass = mix(glass, vec3(0.93, 0.80, 0.60), near * 0.6);
+      // After dark, some buildings are busier than others, and some floors are empty. Further away, windows join into larger patches, so a tower always sparkles instead of blurring.
+      if (uNight > 0.0) {
+        float busy = 0.12 + 0.4 * hash(vec3(seed, 3.3, 7.7)), lod = max(0.0, log2(max(px.x, px.y) * 2.2)), step0 = floor(lod);
+        for (int i = 0; i < 2; i++) {
+          float size = exp2(step0 + float(i)); vec2 patch2 = floor(at / size);
+          float share = busy * (hash(vec3(patch2.y, seed, 1.1)) > 0.3 ? 1.25 : 0.4), one = step(1.0 - share, hash(vec3(patch2.yx, seed + 3.0))) * (0.55 + 0.45 * hash(vec3(patch2, seed)));
+          lamp += (i == 0 ? 1.0 - fract(lod) : fract(lod)) * mix(busy * 0.45, one, 1.0 / (1.0 + 0.3 * (step0 + float(i))));
+        }
+      }
+      // Keep the simple edge shadow where the inset is too small to resolve.
+      vec3 unshaded = glass;
+      if (facade < 0.5 || facade > 1.5) glass *= 1.0 - near * 0.45 * max(smoothstep(hole.w - 0.13, hole.w, within.y) * step(hole.w, 0.95), 1.0 - smoothstep(hole.x, hole.x + 0.09, within.x));
+      // A sill or slab line catches the light under each row.
+      if (facade < 0.5 || (facade > 1.5 && facade < 2.5)) {
+        float sill = band(at.y, hole.z - 0.09, hole.z, px.y);
+        #if defined(SURFACES) || defined(TILED)
+        // Narrow trim disappears before it can shimmer. Keep the original floor line in the distance.
+        if (separate && vDist < 180.0) {
+          float detail = local * body * (1.0 - smoothstep(0.025, 0.12, max(px.x, px.y))) * (1.0 - smoothstep(90.0, 180.0, vDist));
+          if (detail > 0.0 && pane > 0.0 && uNight < 1.0) {
+            // Trace through the opening to the glass, stopping short of the next bay at grazing angles.
+            vec3 across = vec3(n.z, 0.0, -n.x);
+            vec2 view = vec2(dot(eye, across), eye.y);
+            vec2 shift = 0.05 * view / max(0.32, dot(n, eye));
+            vec2 back = within - shift;
+            vec2 edge = min(back - hole.xz, hole.yw - back);
+            vec2 width = max(px * 0.5, vec2(0.001));
+            vec2 reveal = (1.0 - smoothstep(-width, width, edge)) * smoothstep(vec2(0.0), width, abs(shift));
+            float jamb = 0.43 + 0.38 * sun * max(0.0, sign(view.x) * dot(across, uSun));
+            float ledgeLight = view.y > 0.0 ? 0.72 + 0.35 * sun : 0.34;
+            vec3 inset = unshaded * (0.68 + 0.32 * smoothstep(0.0, 0.065, min(edge.x, edge.y)));
+            inset = mix(inset, paint * jamb, reveal.x);
+            inset = mix(inset, paint * ledgeLight, reveal.y);
+            glass = mix(glass, inset, detail * (1.0 - uNight));
+            gloss *= 1.0 - max(reveal.x, reveal.y) * detail * (1.0 - uNight);
+          }
+          float rim = 0.022 + 0.014 * pick;
+          float surround = band(at.x, hole.x - rim, hole.y + rim, px.x) * band(at.y, hole.z - rim, hole.w + rim, px.y);
+          paint *= 1.0 + detail * uFront.z * surround;
+          float ledge = band(at.x, hole.x - 0.06, hole.y + 0.06, px.x);
+          sill *= mix(1.0, 1.8 * ledge, detail);
+          #ifdef SURFACES
+          if (uSurfacesReady && uNight < 1.0) paint *= 1.0 - 0.14 * detail * ledge * (1.0 - uNight) * band(at.y, hole.z - 0.13, hole.z - 0.09, px.y);
+          #endif
+        }
+        #endif
+        paint *= 1.0 + 0.12 * sill - 0.10 * band(at.y, 0.0, 0.06, px.y);
+      }
+      if (facade > 0.5 && facade < 1.5) paint = mix(paint, vec3(0.55, 0.60, 0.64), known ? 0.2 : 0.75);
+
+      if(!known && uDistrict>=0.0){
+        float crisp=1.0-smoothstep(280.0,940.0,vDist);
+        vec2 revealPair=adjacent(at.x,.155,.24,px.x);
+        float pier=revealPair.x, reveal=revealPair.y;
+        float cornice=band(at.y,.82,.99,px.y);
+        float sill=band(at.y,.18,.255,px.y);
+        vec3 bronze=vec3(.54,.36,.22);
+        if(uDistrict==0.0 && tall>38.0){
+          glass=mix(glass,vec3(.145,.265,.34),.34);
+          paint=mix(paint,pick>.45?bronze:vec3(.68,.73,.74),.43);
+        }
+        float vert=uDistrict==0.0?1.0:.36;
+        float trim=crisp*body, bay=trim*plainWindow;
+        paint*=1.0+bay*(.31*pier-.42*reveal-.34*cornice+.25*sill);
+        pane*=1.0-bay*vert*pier;
+        glass*=1.0-bay*(.4*reveal+.26*cornice);
+
+        float crown=smoothstep(tall-5.0,tall-4.0,vWall.y);
+
+        float grouping=band(at.y/3.,.91,1.,px.y/3.);
+        if(uDistrict<1.5 && tall>38.){
+          // Group unpainted office bays into vertical stone piers, curtain wall, or bronze ribbons.
+          float stoneTower=step(.64,pick), bronzeTower=1.-step(.29,pick);
+          float blue=1.-stoneTower-bronzeTower;
+          float upper=smoothstep(0.,tall,vWall.y);
+          vec2 jamb=adjacent(at.x/3.,.135+.085*stoneTower,.195+.085*stoneTower,px.x/3.);
+          float fin=jamb.x, shadow=jamb.y;
+          float ribbon=band(at.y,.01,.26,px.y);
+          float frame=max(fin*(1.-.76*bronzeTower),max(grouping*(.52+.48*bronzeTower),ribbon*(.27+.73*bronzeTower)));
+          vec3 metal=vec3(.48,.57,.61)*blue+vec3(.445,.345,.265)*bronzeTower+limestone*stoneTower;
+          vec3 sky=mix(vec3(.055,.116,.155),vec3(.39,.69,.83),upper);
+          sky=mix(sky,mix(vec3(.063,.077,.09),vec3(.445,.47,.49),upper),bronzeTower);
+          float edge=band(at.y/3.,.88,.92,px.y/3.);
+          float strength=.889*trim;
+          paint=mix(paint,metal*(.83+.28*fin+.21*edge-.41*shadow),strength);
+          pane*=1.-strength*frame;
+          glass=mix(glass,sky,.61*strength);
+          glass*=1.-strength*(.34*shadow+.27*grouping+.15*ribbon);
+          float attic=smoothstep(tall-10.,tall-8.,vWall.y);
+          float louver=band(at.y*3.,.18,.66,px.y*3.);
+          float crownBand=attic*trim;
+          glass=mix(glass,vec3(.12,.16,.19)*(.72+.48*louver),crownBand*.84);
+          pane*=1.-crownBand*max(.4*stoneTower,.85*fin);
+          paint=mix(paint,metal,crownBand);
+        }else{
+          float pilaster=band(at.x/3.,.0,.095,px.x/3.);
+          float ledge=band(at.y,.86,.965,px.y);
+          paint*=1.+trim*(.26*ledge*plainWindow-.52*grouping+.21*pilaster);
+          if(uDistrict==1.)paint=mix(paint,vec3(.61,.29,.19),.3*trim);
+          if(uDistrict==2.)glass=mix(glass,vec3(.14,.20,.23),.35*trim);
+          if(uDistrict==3.)paint=mix(paint,vec3(.82,.77,.68),.42*pilaster*trim);
+        }
+        paint=mix(paint,uDistrict==2.0?vec3(.31,.37,.45):limestone,.56*crown*crisp);
+      }
+      // Shopfronts and lobbies along the street.
+      if (base > 0.0 && vWall.y < base) {
+        float w = fwidth(vWall.y), shop = band(vWall.x * 0.5, 0.06, 0.94, px.x * 0.5) * smoothstep(0.5 - w, 0.5 + w, vWall.y) * (1.0 - smoothstep(3.6 - w, 3.6 + w, vWall.y));
+        pane = shop; gloss *= 0.5;
+        glass = mix(vec3(0.17, 0.20, 0.23), vec3(0.80, 0.66, 0.46), 0.42 * hash(vec3(floor(vWall.x * 0.5), seed, 2.0)) * near);
+        // Where the hours of real shops are known, this made-up light steps back, so the open ones stand out.
+        lamp = (0.3 + 0.6 * hash(vec3(floor(vWall.x * 0.5), seed, 2.0))) * (1.0 - 0.6 * uHours);
+      }
+      // A cap along the top, with its shadow just below.
+      float w = fwidth(vWall.y), cap = smoothstep(tall - top - w, tall - top + w, vWall.y);
+      paint *= 1.0 + 0.10 * cap;
+      paint *= 1.0 - 0.16 * smoothstep(tall - top - 0.7 - w, tall - top - 0.1, vWall.y) * (1.0 - cap);
+    }
+
+    // The "needs help" view tints each building by how much is known about it.
+    vec3 tone = uTone[0];
+    for (int i = 1; i < 4; i++) if (kind > float(i) - 0.5) tone = uTone[i];
+    paint = mix(paint, tone, uHelp * (roof ? 0.8 : 0.6)); glass = mix(glass, tone, uHelp * 0.35);
+
+    vec3 ambient = uShade * skylight(n);
+    vec3 light = ambient + uBeam * sun * 0.7;
+    vec3 lit = mix(paint * light, mix(glass * (0.72 * uShade + 0.34 * light), seen, gloss * (1.0 - uHelp * 0.35)), pane);
+    #ifdef SURFACES
+    lit += uBeam * relief * (1.0 - pane) * (1.0 - uHelp) * (roof ? 1.0 - uSnow : 1.0);
+    #endif
+    // Ceiling lights are brighter than the floor beneath them.
+    lamp *= 0.72 + 0.4 * smoothstep(0.0, 1.0, fract(max(vWall.y, 0.0) / 3.5));
+    float warm = hash(vec3(seed, 2.9, 5.1));
+    vec3 lamps = mix(vec3(1.0, 0.72, 0.40), vec3(0.86, 0.90, 0.92), warm * warm) * lamp * pane * uNight;
+    // Walls darken near the street, where less sky reaches them.
+    #ifdef HILLS
+    float over = roof || (facade > 3.5 && facade < 4.5) ? tall : vWall.y;
+    #else
+    float over = vPos.y;
+    #endif
+    lit *= mix(0.72, 1.0, smoothstep(0.0, 14.0, over));
+    // Snow in a yard lies in the same light as the snow on the ground around it, see terrainFragment.
+    if (yard) lit = mix(lit, mix(paint * mix(1.0, clamp(dot(n, uSun) / uSun.y, 0.45, 1.4), 0.55 * (1.0 - uStorm * 0.6)), vec3(0.13, 0.16, 0.24), uDark * (1.0 - uStorm * 0.8) * (1.0 - open)) * uGround, uSnow);
+    // Sunny streets throw warm light back up the walls.
+    if (!roof) lit += paint * uBeam * vec3(0.12, 0.10, 0.07) * exp(-max(over, 0.0) / 24.0) * (1.0 - pane) * (1.0 - uNight) * (1.0 - uStorm);
+    // Street lamps wash the lowest floors.
+    if (!roof) lit += paint * vec3(0.55, 0.36, 0.19) * uNight * exp(-max(over, 0.0) / 7.0) * (1.0 - pane);
+    // Floodlights on the crowns of some tall towers.
+    if (!roof && tall > 90.0 && pick > 0.5) lit += mix(vec3(1.0, 0.84, 0.62), vec3(0.80, 0.88, 1.0), step(0.8, pick)) * (0.25 + paint) * uNight * 0.55 * smoothstep(tall - 16.0, tall, vWall.y);
+    // A landmark whose whole frame is lit after dark, in the same light as its detailed version.
+    if (facade > 6.5) lit = mix(lit, paint * vec3(0.98, 1.0, 1.03) * (roof ? 0.36 : 0.58 + 0.34 * abs(n.x * 0.8 + n.z * 0.6)) * (0.86 + 0.24 * exp(-max(over, 0.0) / 16.0)), uNight);
+    else if (facade > 5.5) lit = mix(lit, mix(paint, vec3(1.0, 0.76, 0.46), 0.42) * (0.78 + 0.37 * abs(n.x * 0.8 + n.z * 0.6)), uNight);
+    gl_FragColor = vec4(haze(lit, vDist, vPos) + lamps * (1.0 - smoothstep(uFar * 0.5, uFar * 1.6, vDist)), uShow);
+  }
+`,Je=`
+  varying vec3 vPos; varying float vDist;
+  void main() {
+    vPos = (modelMatrix * vec4(position, 1.0)).xyz;
+    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    vDist = -mv.z;
+    gl_Position = projectionMatrix * mv;
+  }
+`,oe=`
+  /** How far away the last of the waves are gone, in meters. */
+  const float STILL = 2600.0;
+  float eddy(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); vec4 h = fract(sin(vec4(dot(i, vec2(12.9898, 78.233)), dot(i + vec2(1.0, 0.0), vec2(12.9898, 78.233)), dot(i + vec2(0.0, 1.0), vec2(12.9898, 78.233)), dot(i + 1.0, vec2(12.9898, 78.233)))) * 43758.5453); return mix(mix(h.x, h.y, f.x), mix(h.z, h.w, f.x), f.y); }
+  vec4 domeAt(vec3 d) { return textureLod(uDome, vec2(atan(d.z, d.x) * 0.15915494 + 0.5, sqrt(asin(clamp(d.y, 0.0, 1.0)) * 0.63661977)), 0.0); }
+  /** How far one train of waves leans here. way: where it runs, crest: from crest to crest in meters. It fades before it is too small for the picture, or it would flicker. */
+  vec2 lean(vec2 p, vec2 way, float crest, float much, float px) {
+    float k = 6.2832 / crest;
+    return way * cos(dot(p, way) * k - uTime * sqrt(9.8 * k) * 0.55) * much * (1.0 - smoothstep(0.06, 0.24, px / crest));
+  }
+  /** c: the water's own color in the light there, px: how much water one point of the picture covers, open: whether the sun reaches it. */
+  vec3 rippled(vec3 c, vec3 at, float far, float px, float open) {
+    vec3 eye = normalize(cameraPosition - at);
+    // Far off, only the color of the air is left on it, so the waves aren't worked out there.
+    float low = 1.0 - clamp(eye.y, 0.0, 1.0), off = smoothstep(900.0, STILL, far);
+    vec3 plain = off > 0.0 ? mix(c, airAt(-eye), 0.55 * low * low * low * low) : c;
+    if (off >= 1.0) return plain;
+    // Wind roughens some of the water and leaves the rest calm. It also bends the waves, so they never line up in rows.
+    float wind = eddy(at.xz / 90.0 + uTime * 0.012) * 0.65 + eddy(at.xz / 31.0 - uTime * 0.02) * 0.35;
+    vec2 tip = vec2(0.0);
+    // Each group of waves is left out once its longest one has faded, see lean. Phones draw fewer.
+    if (px < 0.24 * 17.0) {
+      vec2 p = at.xz + 22.0 * vec2(eddy(at.xz / 53.0 + 5.0), eddy(at.xz / 53.0 + 90.0)) + 7.0 * vec2(eddy(at.xz / 17.0), eddy(at.xz / 17.0 + 40.0));
+      tip = lean(p, vec2(0.83, 0.56), 17.0, 0.016, px) + lean(p, vec2(-0.16, 0.99), 8.7, 0.026, px) + lean(p, vec2(0.98, -0.19), 6.1, 0.040, px);
+      #ifndef FEW_WAVES
+      tip += lean(p, vec2(-0.62, 0.78), 12.3, 0.018, px);
+      #endif
+      if (px < 0.24 * 3.3) {
+        #ifndef FEW_WAVES
+        p += 1.2 * vec2(eddy(at.xz / 3.7 + 9.0), eddy(at.xz / 3.7 + 70.0));
+        tip += lean(p, vec2(-0.77, 0.64), 1.7, 0.050, px);
+        #endif
+        tip += lean(p, vec2(0.45, 0.89), 3.3, 0.046, px) + lean(p, vec2(0.66, -0.75), 0.9, 0.050, px);
+      }
+      tip *= mix(0.35, 1.5, smoothstep(0.25, 0.75, wind));
+      // Under rain clouds no glints hide where the waves cross, and they read as a crosshatch. So they calm down there, and small uneven ripples without any direction take their place.
+      if (uStorm > 0.01) {
+        vec2 q = mat2(0.8, 0.6, -0.6, 0.8) * at.xz;
+        vec2 dimple = 0.10 * (vec2(eddy(q / 2.9 + uTime * 0.21), eddy(q / 2.9 + 60.0 - uTime * 0.17)) - 0.5) * (1.0 - smoothstep(0.12, 0.4, px / 2.9));
+        #ifndef FEW_WAVES
+        dimple += 0.10 * (vec2(eddy(at.xz / 1.1 + 20.0 - uTime * 0.5), eddy(at.xz / 1.1 + 80.0 + uTime * 0.6)) - 0.5) * (1.0 - smoothstep(0.12, 0.4, px / 1.1));
+        #endif
+        tip = mix(tip, 0.22 * tip + dimple, uStorm);
+      }
+    }
+    vec3 n = normalize(vec3(-tip.x, 1.0, -tip.y)), r = reflect(-eye, n);
+    r.y = abs(r.y);
+    // Sides that lean toward the light are brighter. This is what shows from above, where water mirrors little.
+    c *= 1.0 + 2.2 * dot(n.xz, normalize(uDisc.xz)) + 0.22 * (wind - 0.5);
+    vec3 sky = mix(mix(uHorizon, uMid, smoothstep(0.0, 0.3, r.y)), uSky, smoothstep(0.25, 0.8, r.y) * (1.0 - uStorm));
+    if (uAir > 0.0) sky = mix(sky, film(domeAt(r).rgb * 0.74), 0.84 * uAir);
+    // Water mirrors more the flatter someone looks at it. Rough water far away never becomes a full mirror.
+    float edge = 1.0 - max(dot(n, eye), 0.0), much = 0.03 + 0.72 * edge * edge * edge * edge * edge;
+    vec3 near = mix(c, sky, much * mix(1.0, 0.75, wind));
+    float glint = pow(max(dot(r, uDisc), 0.0), mix(420.0, 60.0, smoothstep(0.05, 2.0, px))) * mix(0.9, 0.25, smoothstep(0.05, 2.0, px)) * open * (1.0 - uStorm);
+    // The drawn sky also holds how much sun its clouds let through, as flare.ts reads it.
+    if (glint > 0.002 && uAir > 0.0) glint *= mix(1.0, sqrt(clamp(domeAt(uDisc).a, 0.0, 1.0)), uAir);
+    return mix(near + uGlare * glint, plain, off);
+  }
+`,ae=`
+  vec3 sandy(vec3 color, vec3 real) { return color * clamp(0.62 + 0.6 * dot(real, vec3(0.3, 0.5, 0.2)), 0.7, 1.04); }
+`,ie=`
+  vec3 rained(vec3 c, float street, float up, vec3 at, float far) {
+    float rain = uStorm * (1.0 - uSnow);
+    if (rain < 0.01) return c;
+    float low = 1.0 - clamp(normalize(cameraPosition - at).y, 0.0, 1.0);
+    c *= 1.0 - rain * mix(0.2, 0.34, street);
+    return mix(c, uHorizon * 0.8, rain * street * 0.6 * low * low * low * low * low * smoothstep(0.985, 1.0, up));
+  }
+`,Ze=`
+  ${g}
+  uniform float uStorm; uniform float uTime; uniform vec3 uSky;
+  ${oe}
+  ${A}
+  #ifdef LEVEL
+  ${T}
+  #endif
+  ${ie}
+  uniform vec3 uColor; uniform float uWater; uniform float uLamp;
+  varying vec3 vPos; varying float vDist;
+  #ifdef SHORE
+  uniform sampler2D uPaint; uniform float uHalf; uniform vec3 uSandColor;
+  #endif
+  ${ae}
+  void main() {
+    // Before anything is left out, because a point's neighbors must still be there to compare with.
+    float px = length(fwidth(vPos.xz));
+    #ifdef SUNKEN
+    // From the floor of a dry dock, which is below the sea, this layer would hide the sky.
+    if (cameraPosition.y < vPos.y) discard;
+    #endif
+    vec3 c = uColor;
+    #ifdef SHORE
+    // Where the picture on the hills has a beach. Its edge fades into the empty sea, which is taken out.
+    vec4 plain = texture2D(uPaint, vec2(vPos.x, -vPos.z) / (2.0 * uHalf) + 0.5);
+    float beach = plain.a < 0.1 ? 0.0 : 1.0 - smoothstep(0.05, 0.15, distance(plain.rgb / plain.a, uSandColor));
+    #endif
+    if (uWater > 0.5) {
+      float open = 1.0;
+      #ifdef LEVEL
+      // Shade only dims the sun's glint, so it isn't worked out where the water is too far off to have one.
+      if (vDist < STILL) open = reached(vPos, vec3(0.0, 1.0, 0.0));
+      #endif
+      c = rippled(c * uGround, vPos, vDist, px, open);
+    }
+    #ifdef PHOTO
+    if (uWater < 0.5) {
+      float seen = uPhoto * (1.0 - smoothstep(0.89 * uWidth.z, 0.992 * uWidth.z, max(abs(vPos.x), abs(vPos.z))));
+      vec3 real = fromAbove(vPos.xz);
+      // Fine grain up close, where the photo runs out of detail.
+      float grain = fract(sin(dot(floor(vPos.xz * 2.5), vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
+      real *= 1.0 + 0.07 * grain * (1.0 - smoothstep(150.0, 420.0, vDist));
+      #ifdef SAND
+      real = sandy(uColor, real);
+      #endif
+      float worn = uColor.g > uColor.r * 1.05 ? 1.0 : uTown;
+      #ifdef SHORE
+      c = mix(c, uSandColor, beach);
+      real = mix(real, sandy(uSandColor, real), beach);
+      worn = mix(worn, 1.0, beach);
+      #endif
+      c = mix(c, real, seen * worn);
+    }
+    #endif
+    if (uWater < 0.5) {
+      c = mix(c, vec3(0.90, 0.92, 0.95), uSnow * 0.8);
+      #ifdef LEVEL
+      // The same shade as on the slopes beside it.
+      c = mix(c, vec3(0.13, 0.16, 0.24), uDark * (1.0 - uStorm * 0.8) * (1.0 - reached(vPos, vec3(0.0, 1.0, 0.0))));
+      #endif
+      c *= uGround;
+      c = rained(c, uLamp, 1.0, vPos, vDist);
+      c += uLamp * uNight * vec3(0.30, 0.17, 0.07);
+    } else {
+      // Broad, faint variation, so open ground doesn't look like one sheet of paper.
+      c *= 1.0 + 0.045 * sin(vPos.x * 0.021 + 1.3 * sin(vPos.z * 0.013)) * sin(vPos.z * 0.027 + sin(vPos.x * 0.017));
+    }
+    #ifdef EDGE
+    c = mix(c, airAt(normalize(vPos - cameraPosition)), smoothstep(EDGE * 0.68, EDGE * 0.98, max(abs(vPos.x), abs(vPos.z))));
+    #endif
+    gl_FragColor = vec4(haze(c, vDist, vPos), 1.0);
+  }
+`,Qe=`
+  varying vec3 vPos; varying vec3 vNormal2; varying float vDist;
+  void main() {
+    vPos = position; vNormal2 = normal;
+    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    vDist = -mv.z;
+    gl_Position = projectionMatrix * mv;
+  }
+`,re=`
+  #ifdef PITS
+  uniform vec4 uPit[PITS], uPitBox[PIT_BOXES]; uniform int uPitEnd[PIT_BOXES];
+  void cutPits(vec2 p) {
+    for (int b = 0; b < PIT_BOXES; b++) {
+      vec4 box = uPitBox[b];
+      if (p.x < box.x || p.y < box.y || p.x > box.z || p.y > box.w) continue;
+      bool open = false;
+      for (int i = b > 0 ? uPitEnd[b - 1] : 0; i < uPitEnd[b]; i++) {
+        vec4 s = uPit[i];
+        if ((s.y > p.y) != (s.w > p.y) && p.x < (s.z - s.x) * (p.y - s.y) / (s.w - s.y) + s.x) open = !open;
+      }
+      if (open) discard;
+    }
+  }
+  #endif`,xe=`
+  float dots(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+  float soft(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(dots(i), dots(i + vec2(1.0, 0.0)), f.x), mix(dots(i + vec2(0.0, 1.0)), dots(i + vec2(1.0, 1.0)), f.x), f.y); }
+  float rough(vec2 p) { return soft(p) * 0.5 + soft(p * 2.1 + 5.0) * 0.27 + soft(p * 4.3 + 11.0) * 0.15 + soft(p * 8.9 + 17.0) * 0.08; }
+  float grassDetail(vec2 p, float d) {
+    return (0.55 * (rough(p * 3.0) - 0.5) + 0.3 * (rough(p * 0.7) - 0.5)) * (1.0 - smoothstep(20.0, 160.0, d));
+  }
+`,et=`
+  ${g}
+  uniform float uStorm; uniform float uTime; uniform vec3 uSky;
+  ${oe}
+  ${A}
+  ${T}
+  #ifdef TUNNELS
+  uniform vec4 uEntry[TUNNELS], uExit[TUNNELS];
+  #endif
+  ${re}
+  #ifdef CLOSE
+  uniform sampler2D uPaintClose; uniform vec3 uWalkColor;
+  #endif
+  uniform sampler2D uPaint; uniform vec3 uWaterColor; uniform vec3 uRoadColor; uniform float uHalf;
+  ${ie}
+  varying vec3 vPos; varying vec3 vNormal2; varying float vDist;
+  #ifdef ROCK
+  uniform vec3 uRock;
+  #endif
+  #ifdef SAND
+  uniform vec3 uSandColor;
+  ${ae}
+  #endif
+  #ifdef CLIFFS
+  ${xe}
+  /** Granite seen from the side, at a spot along the wall and up it: broad stains, streaks that water left, and ledges. */
+  float granite(vec2 p, float d) {
+    // Bent a little everywhere, so no line is ever straight.
+    vec2 q = p + 26.0 * (vec2(rough(p / 90.0), rough(p / 90.0 + 40.0)) - 0.5);
+    float broad = rough(q / vec2(150.0, 230.0)), streak = rough(q / vec2(17.0, 330.0) + 31.0), slab = rough(q / vec2(60.0, 38.0) + 3.0);
+    float near = 1.0 - smoothstep(500.0, 2600.0, d), fine = rough(q / vec2(5.0, 11.0)) - 0.5;
+    return 0.66 + 0.56 * broad - 0.30 * smoothstep(0.52, 0.72, streak) * smoothstep(0.35, 0.6, broad) + 0.26 * (slab - 0.5) + 0.34 * fine * near;
+  }
+  #endif
+  void main() {
+    // Before anything is left out, because a point's neighbors must still be there to compare with.
+    float px = length(fwidth(vPos.xz));
+    #ifdef LEVEL
+    // The flat layers show here, which are sharper than this picture.
+    if (vPos.y < 0.03) discard;
+    #endif
+    #ifdef TUNNELS
+    for (int i = 0; i < TUNNELS; i++) {
+      vec4 a = uEntry[i], b = uExit[i];
+      vec2 axis = b.xy - a.xy, p = vPos.xz - a.xy;
+      float len = length(axis), t = dot(p, axis) / (len * len);
+      float height = vPos.y - mix(a.z, b.z, t);
+      if (t * len > -b.w && (t - 1.0) * len < b.w &&
+          abs(dot(p, vec2(axis.y, -axis.x))) < a.w * len && height > -1.0 && height < CLEARANCE) discard;
+    }
+    #endif
+    #ifdef PITS
+    cutPits(vPos.xz);
+    #endif
+    #ifdef TILED
+    vec4 plain = texture2D(uPaint, onTile(vPos.xz));
+    #else
+    vec4 plain = texture2D(uPaint, vec2(vPos.x, -vPos.z) / (2.0 * uHalf) + 0.5);
+    #endif
+    #ifdef CLOSE
+    // The middle of the city has a sharper picture of its own.
+    if (max(abs(vPos.x), abs(vPos.z)) < CLOSE - 2.0) plain = texture2D(uPaintClose, vec2(vPos.x, -vPos.z) / (2.0 * CLOSE) + 0.5);
+    #endif
+    if (plain.a < 0.5) discard;
+    #ifdef SAND
+    // Along the shore the picture fades into the empty sea, which darkens it, so that part is taken out first. See paintFlat.
+    plain.rgb /= plain.a;
+    #endif
+    vec3 n = normalize(vNormal2), c = plain.rgb;
+    vec3 real = fromAbove(vPos.xz);
+    float grain = fract(sin(dot(floor(vPos.xz * 2.5), vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
+    #ifdef SAND
+    // Beaches are painted in one color too. Wet sand in a photo can look as green as a lawn, so it keeps only the light and dark.
+    float beach = 1.0 - smoothstep(0.05, 0.15, distance(plain.rgb, uSandColor));
+    real = mix(real, sandy(uSandColor, real), beach);
+    #endif
+    #ifndef CLIFFS
+    real *= 1.0 + 0.07 * grain * (1.0 - smoothstep(150.0, 420.0, vDist));
+    #else
+    float wild = 1.0;
+    #ifndef COUNTRY
+    // In a city, only what is green in the photo.
+    wild = smoothstep(0.98, 1.12, real.g / max(max(real.r, real.b), 0.001));
+    #endif
+    #ifdef ROCK
+    // Snow is smooth, and stays on walls where the photo shows it.
+    float white = smoothstep(0.34, 0.62, min(real.r, real.g));
+    // Sunlit snow keeps some room below pure white, so its shape shows.
+    real *= 1.0 - 0.13 * white;
+    vec3 snowy = real;
+    wild = 1.0 - 0.85 * white;
+    #endif
+    #ifdef SAND
+    // No grass grows on a beach.
+    wild *= 1.0 - beach;
+    #endif
+    // Blades and clumps of grass, close up.
+    real *= 1.0 + wild * grassDetail(vPos.xz, vDist);
+    // A photo from above is only a smear on a wall, so steep rock is drawn, in the color the photo has around it.
+    float steep = n.y;
+    #ifndef COUNTRY
+    // City ground is coarser, so the foot of a rock face is broken up, or it would follow the triangles.
+    steep += 0.34 * (rough(vPos.xz / 14.0) - 0.5);
+    #endif
+    float wall = 1.0 - smoothstep(0.42, 0.66, steep);
+    #ifdef SAND
+    // The ground drops steeply into the sea, and that edge of a beach is sand, not rock.
+    wall *= 1.0 - beach;
+    #endif
+    // Brush, stones and grass, where the photo runs out of detail.
+    real *= 1.0 + wild * (0.42 * (rough(vPos.xz / 3.5) - 0.5) + 0.34 * (rough(vPos.xz / 16.0 + 9.0) - 0.5)) * (1.0 - smoothstep(700.0, 3200.0, vDist));
+    if (wall > 0.0) {
+      vec3 around = texture2D(uPhotoFar, vec2(vPos.x, -vPos.z) / (2.0 * uWidth.z) + 0.5, 4.0).rgb;
+      vec2 side = abs(n.xz) / max(0.001, abs(n.x) + abs(n.z));
+      float rock = granite(vPos.zy, vDist) * side.x + granite(vPos.xy, vDist) * side.y;
+      #ifdef ROCK
+      real = mix(real, mix(mix(uRock, real, 0.45) * rock, snowy * (0.86 + 0.14 * rock), white), wall * 0.9);
+      #else
+      real = mix(real, mix(vec3(0.74, 0.71, 0.66), around, 0.3) * rock, wall * 0.9);
+      #endif
+    }
+    #endif
+    // Rivers and lakes are painted in one color, which tells them apart. A photo of one is often murky, so it keeps only some of it.
+    float dry = smoothstep(0.02, 0.07, distance(plain.rgb, uWaterColor));
+    #ifdef CLIFFS
+    // Water on a wall is a waterfall, which is drawn on its own.
+    dry = max(dry, wall);
+    #endif
+    float town = mix(uTown, 1.0, dry * smoothstep(uOpen, uOpen + 60.0, vPos.y));
+    #ifdef CLOSE
+    // Asphalt and sidewalks keep their own color, or shade and parked cars in the photo hide where one ends.
+    town *= 1.0 - 0.6 * (1.0 - smoothstep(0.02, 0.07, min(distance(plain.rgb, uRoadColor), distance(plain.rgb, uWalkColor))));
+    #endif
+    c = mix(c, mix(mix(real, uWaterColor, 0.6), real, dry), uPhoto * mix(town, 0.4 + 0.6 * town, max(1.0 - dry, smoothstep(1.02, 1.12, plain.g / max(plain.r, 0.001)))));
+    // Snow settles on land.
+    #ifdef FESTIVE
+    // Plowed streets show through, yards and lawns keep a trace of what lies under the snow, and drifts give it some shape.
+    float plowed = 1.0 - smoothstep(0.015, 0.06, distance(plain.rgb, uRoadColor)), under = dot(c, vec3(0.3, 0.59, 0.11));
+    float drift = sin(vPos.x * 0.083 + 2.0 * sin(vPos.z * 0.041)) * sin(vPos.z * 0.071 + sin(vPos.x * 0.053)) * 0.5 + 0.5;
+    vec3 white2 = vec3(0.90, 0.925, 0.965) * (0.93 + 0.07 * drift) * mix(0.86, 1.02, smoothstep(0.12, 0.6, under));
+    c = mix(c, mix(white2, vec3(0.36, 0.37, 0.40), plowed * 0.72), uSnow * 0.93 * dry);
+    #else
+    c = mix(c, vec3(0.90, 0.92, 0.95), uSnow * 0.8 * dry);
+    #endif
+    // Slopes that face the sun are brighter, which is what makes a hill look like one.
+    float facing = dot(n, uSun) / uSun.y;
+    c *= mix(1.0, clamp(facing, 0.45, 1.4), 0.55 * (1.0 - uStorm * 0.6));
+    float open = reached(vPos, n);
+    c = mix(c, vec3(0.13, 0.16, 0.24), uDark * (1.0 - uStorm * 0.8) * (1.0 - open)) * uGround;
+    float street = 1.0 - smoothstep(0.015, 0.05, distance(plain.rgb, uRoadColor));
+    c = mix(dry < 1.0 ? rippled(c, vPos, vDist, px, open) : c, rained(c, street, n.y, vPos, vDist), dry);
+    #ifndef COUNTRY
+    c += street * uNight * vec3(0.30, 0.17, 0.07);
+    #endif
+    gl_FragColor = vec4(haze(c, vDist, vPos), 1.0);
+  }
+`,tt=`
+  ${g}
+  uniform sampler2D uBeyond; uniform float uSeen; uniform vec3 uWild; uniform float uHalf; uniform float uStorm;
+  varying vec3 vPos; varying vec3 vNormal2; varying float vDist;
+  void main() {
+    #ifdef SHORE
+    if (vPos.y < SHORE) discard;
+    #endif
+    vec3 c = mix(uWild, texture2D(uBeyond, vec2(vPos.x, -vPos.z) / (2.0 * uHalf) + 0.5).rgb, uSeen);
+    c = mix(c, vec3(0.90, 0.92, 0.95), uSnow * 0.8);
+    c *= mix(1.0, clamp(dot(normalize(vNormal2), uSun) / uSun.y, 0.45, 1.4), 0.55 * (1.0 - uStorm * 0.6)) * uGround;
+    #ifdef EDGE
+    // In clear air the far edge would show, so it fades into the sky.
+    c = mix(c, airAt(normalize(vPos - cameraPosition)), smoothstep(EDGE * 0.68, EDGE * 0.98, max(abs(vPos.x), abs(vPos.z))));
+    #endif
+    gl_FragColor = vec4(haze(c, vDist, vPos), 1.0);
+  }
+`,ot=`
+  varying vec3 vDir;
+  void main() { vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
+`,at=`
+  ${te}
+  uniform vec3 uSky; uniform vec3 uMid; uniform vec3 uHorizon; uniform float uStorm;
+  ${N}
+  ${Z}
+  varying vec3 vDir;
+  void main() {
+    vec3 d = normalize(vDir);
+    float up = d.y;
+    vec3 c = mix(uHorizon, mix(uMid, uHorizon * 0.88, uStorm), smoothstep(-0.01, 0.12, up));
+    c = mix(c, mix(uSky, uHorizon * 0.68, uStorm), smoothstep(0.08, 0.4, up));
+    vec3 gradient = c;
+    float sun = clamp(dot(d, uDisc), 0.0, 1.0);
+    c += uGlare * (pow(sun, 60.0) * 0.35 + pow(sun, 6.0) * 0.12) * (1.0 - uStorm);
+    // The moon, and stars that thin out toward the city's glow.
+    float dusk = smoothstep(0.6, 1.0, uNight) * (1.0 - uStorm);
+    vec3 stars = vec3(0.0);
+    if (dusk > 0.0) {
+      vec3 at = vDir * 170.0, cell = floor(at);
+      float star = fract(sin(dot(cell, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+      stars = vec3(0.85, 0.9, 1.0) * step(0.9965, star) * (star - 0.9965) * 285.0 * (1.0 - smoothstep(0.1, 0.45, length(fract(at) - 0.5))) * smoothstep(0.05, 0.4, up) * dusk;
+      c += stars;
+      c = mix(c, vec3(0.93, 0.94, 0.90), smoothstep(0.99972, 0.9998, sun) * dusk);
+    }
+    if (uAir > 0.) {
+      vec3 air = mix(airAt(d), drawnSky(d, gradient, stars, sun, dusk), smoothstep(.0, .055, up));
+      c = mix(c, air, uAir);
+    }
+    // A little noise hides the bands a slow gradient would show.
+    c += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 160.0;
+    gl_FragColor = vec4(c, 1.0);
+  }
+`,it=`
+  attribute vec3 aColor; attribute float aSize;
+  uniform float uScale; uniform float uFade;
+  varying vec3 vColor;
+  void main() {
+    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    vColor = aColor * (1.0 - smoothstep(uFade * 0.25, uFade, -mv.z));
+    gl_PointSize = clamp(aSize * uScale / -mv.z, 1.5, 260.0);
+    gl_Position = projectionMatrix * mv;
+  }
+`,rt=`
+  uniform float uLevel;
+  varying vec3 vColor;
+  void main() {
+    float d = length(gl_PointCoord - 0.5) * 2.0;
+    float a = pow(max(0.0, 1.0 - d), 2.2);
+    gl_FragColor = vec4(vColor * uLevel, a * uLevel);
+  }
+`,st=`
+  attribute float aEnd;
+  uniform float uTime; uniform float uSpeed; uniform float uLength; uniform float uDrift; uniform float uScale;
+  void main() {
+    vec3 p = position;
+    p.y = mod(p.y - uTime * uSpeed, 320.0);
+    p.x += sin(uTime * 0.6 + position.z) * uDrift - p.y * 0.12 + aEnd * uLength * 0.12;
+    p.y += aEnd * uLength;
+    vec4 mv = modelViewMatrix * vec4(p, 1.0);
+    gl_PointSize = clamp(2.0 * uScale / -mv.z, 1.5, 6.0);
+    gl_Position = projectionMatrix * mv;
+  }
+`,nt=`
+  uniform float uLevel; uniform float uRound;
+  void main() {
+    if (uRound > 0.5 && length(gl_PointCoord - 0.5) > 0.5) discard;
+    gl_FragColor = vec4(0.88, 0.93, 1.0, uLevel);
+  }
+`,lt=`
+  uniform vec3 uSun;
+  varying float vDist;
+  void main() {
+    vec3 p = position;
+    p.xz -= uSun.xz / uSun.y * p.y;
+    p.y = 0.0;
+    vec4 mv = modelViewMatrix * vec4(p, 1.0);
+    vDist = -mv.z;
+    gl_Position = projectionMatrix * mv;
+  }
+`,se=`
+  attribute vec4 aTree;
+  attribute float aLeaf;
+  attribute vec3 aGround; // the ground's height there, and its slope east and south
+  uniform float uGrown;
+  float shapeOf() { return floor(aTree.z / 100.0); }
+  // The same seed picks a ponderosa, cedar, fir or young fir in every draw.
+  float coniferForm() {
+    #ifdef CONIFERS
+    if (shapeOf() != 0.0) return -1.0;
+    #else
+    if (shapeOf() != 2.0) return -1.0;
+    #endif
+    return floor(fract(aTree.w * 19.0) * 4.0);
+  }
+  // Move a whole whorl by its attachment, not each needle by its height.
+  vec3 whorl(vec3 p, float root, float form) {
+    float t = clamp((root - 0.12) / 0.88, 0.0, 1.0);
+    float lift = (fract(aTree.w * 31.3) - 0.5) * 0.08;
+    if (form == 0.0) {
+      lift += 0.30 + 0.31 * t;
+      p.xz *= 0.79 + t * (1.85 + 0.6 * t);
+    } else if (form == 1.0) {
+      lift += 0.025;
+      p.xz *= 0.77 + 0.12 * t;
+    } else if (form == 2.0) {
+      lift += 0.12;
+    } else {
+      lift = -0.087 + 0.32 * lift;
+      p.xz *= 1.11 - 0.16 * t;
+    }
+    p.y = clamp(p.y + lift * (1.0 - root), 0.01, 1.0);
+    return p;
+  }
+  vec3 shaped(vec3 p) {
+    float shape = shapeOf(), up = clamp((p.y - 0.25) / 0.74, 0.02, 1.0);
+    // A named cone in a mixed street shares the distant round mesh. The usual
+    // conifer already has its own much smaller mesh and needs no conversion.
+    if (shape == 2.0) {
+      if (aLeaf < 0.5) return vec3(p.x * 0.72, p.y * 1.25, p.z * 0.72);
+      return vec3(p.x, 0.1 + 0.9 * up, p.z) * vec2(min(0.95, 0.27 * sqrt((1.0 - up) / up)), 1.0).xyx;
+    }
+    if (shape < 1.5 || p.y < 0.24) return p;
+    if (shape < 3.5) return vec3(p.x * 0.72, 0.86 + (p.y - 0.62) * 0.3, p.z * 0.72);
+    if (shape < 4.5) return vec3(p.x * 0.3, 0.06 + 0.94 * up, p.z * 0.3);
+    if (shape < 5.5) return vec3(p.x * 0.64, 0.26 + 0.74 * up, p.z * 0.64);
+    if (shape < 6.5) return vec3(p.x * 1.12, 0.38 + 0.62 * up, p.z * 1.12);
+    if (shape < 7.5) return vec3(p.x * 0.78, 0.17 + 0.83 * up, p.z * 0.78);
+    if (shape < 8.5) return vec3(p.x * 1.3, 0.6 + 0.4 * up, p.z * 1.3);
+    if (shape < 9.5) return vec3(p.x * 0.85, 0.54 + 0.46 * up, p.z * 0.85);
+    if (shape < 10.5) return vec3(p.x, 0.26 + 0.73 * up, p.z);
+    if (shape > 14.5) return vec3(p.x * 1.35, 0.44 + 0.46 * up, p.z * 1.35);
+    if (aLeaf < 0.5) return vec3(p.x, shape < 11.5 ? 0.74 : shape < 12.5 ? 0.91 : 0.6, p.z);
+    if (shape < 11.5) return vec3(p.x * 2.65, 0.58 + 0.42 * up * up, p.z * 2.65);
+    if (shape < 12.5) return vec3(p.x * 1.12, 0.76 + 0.24 * up * up, p.z * 1.12);
+    if (shape < 13.5) return vec3(p.x * 2.0, 0.26 + 0.74 * up, p.z * 2.0);
+    return vec3(p.x * 2.38, 0.23 + 0.77 * up * up, p.z * 2.38);
+  }
+  vec3 stand(vec3 p, out mat2 turn) {
+    float a = aTree.w * 43.0, wide = 0.85 + 0.4 * fract(aTree.w * 17.3);
+    turn = mat2(cos(a), sin(a), -sin(a), cos(a));
+    if (coniferForm() >= 0.0) p.x += (fract(aTree.w * 7.1) - 0.5) * 0.09 * p.y;
+    p.xz = turn * p.xz * wide;
+    if (shapeOf() == 13.0 && p.y < 0.01) p.y += dot(aGround.yz, p.xz);
+    return p * (aTree.z - 100.0 * shapeOf()) * uGrown + vec3(aTree.x, aGround.x, aTree.y);
+  }
+`,ge=`
+  ${se}
+  uniform vec4 uWalker;
+  flat varying float vTwigs;
+  flat varying float vForm;
+  varying vec3 vPos; varying vec3 vNormal2; varying float vDist; varying float vLeaf; varying float vUp; varying float vSeed; varying float vShape;
+  void plant(vec3 p, vec3 offset, vec3 direction, float leaf) {
+    mat2 turn;
+    vPos = stand(p, turn);
+    vPos += vec3(turn * offset.xz, offset.y).xzy * uGrown;
+    vTwigs = uWalker.w > 0.0 ? smoothstep(0.0, min(14.0, uWalker.w * 0.22), uWalker.w - distance(uWalker.xyz, vec3(aTree.x, aGround.x, aTree.y))) : 0.0;
+    vNormal2 = direction; vNormal2.xz = turn * direction.xz;
+    vLeaf = leaf; vUp = p.y; vShape = shapeOf(); vSeed = fract(aTree.w * 91.7); vForm = coniferForm();
+    vec4 mv = modelViewMatrix * vec4(vPos, 1.0);
+    vDist = -mv.z;
+    gl_Position = projectionMatrix * mv;
+  }
+`,ft=`
+  ${ge}
+  uniform float uSimple;
+  varying float vSpray;
+  void main() {
+    vec3 p = uSimple > 0.5 ? shaped(position) : position;
+    float form = coniferForm();
+    vSpray = 0.0;
+    if (form >= 0.0 && aLeaf > 0.5) {
+      vSpray = smoothstep(0.16, 0.27, length(p.xz) / max(0.14, 1.0 - p.y));
+      p = whorl(p, p.y, form);
+    }
+    plant(p, vec3(0.0), normal, aLeaf);
+  }
+`,ye=`
+  float leafShade(float clump, float close) { return 1.0 + close * (clump - 0.5) * 0.75; }
+  vec3 leafSnow(vec3 c, float up, float clump) {
+    return mix(c, vec3(0.93, 0.95, 0.98), uSnow * smoothstep(-0.1, 0.6, up + (clump - 0.5) * 0.6) * 0.85);
+  }
+`,we=`
+  ${g}
+  ${T}
+  flat varying float vTwigs;
+  flat varying float vForm;
+  float treeGrain() { return fract(52.982 * fract(dot(floor(gl_FragCoord.xy), vec2(0.06711056, 0.00583715)))); }
+  bool twigsHere() { return vTwigs > 0.0 && treeGrain() < vTwigs; }
+  uniform float uStorm; uniform float uBloom;
+  #ifdef TWIGS
+  float flowering = 0.0; // how much of this spray is in flower, which leaves.ts sets first
+  #endif
+  #ifdef FESTIVE
+  uniform float uFestive; uniform float uTime; uniform vec3 uMiddle;
+  #endif
+  varying vec3 vPos; varying vec3 vNormal2; varying float vDist; varying float vLeaf; varying float vUp; varying float vSeed; varying float vShape;
+  #ifndef TWIGS
+  varying float vSpray;
+  #endif
+  bool is(float shape) { return abs(vShape - shape) < 0.5; }
+  float hash(vec3 p) { return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
+  float noise(vec3 p) {
+    vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(mix(hash(i), hash(i + vec3(1, 0, 0)), f.x), mix(hash(i + vec3(0, 1, 0)), hash(i + vec3(1, 1, 0)), f.x), f.y), mix(mix(hash(i + vec3(0, 0, 1)), hash(i + vec3(1, 0, 1)), f.x), mix(hash(i + vec3(0, 1, 1)), hash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+  }
+  ${ye}
+  vec3 treeColor(vec3 tint, float through, vec3 n) {
+    vec3 eye = normalize(cameraPosition - vPos);
+    bool needles = vForm >= 0.0;
+    vec3 scale = needles ? vec3(1.7, 3.8, 1.7) : vec3(1.5);
+    if (vForm == 0.0 && vLeaf < 0.5) scale = vec3(5.2, 2.1, 5.2);
+    float close = 1.0 - smoothstep(350.0, 1100.0, vDist), clump = noise(vPos * scale);
+    // A cherry in flower. The flowers sit in small sprays with gaps between them, so the sky and the branches show through.
+    #ifdef TWIGS
+    float bloom = flowering;
+    #else
+    float bloom = vShape > 14.5 ? uBloom : 0.0;
+    #endif
+    float spray = bloom > 0.0 ? noise(vPos * 2.1 + 3.0) * 0.55 + noise(vPos * 5.3) * 0.45 : 0.0;
+    // Leaves end raggedly, so the outline never looks like a ball.
+    #ifndef TWIGS
+    if (vLeaf > 0.5 && !is(3.0) && close > 0.0) {
+      float edge = abs(dot(n, eye)), cut = 0.42 + 1.5 * edge;
+      if (needles) {
+        // The normal points up at the spire. Measure the edge across the
+        // trunk instead, so the sky breaks through the sides, not the centre.
+        float side = abs(dot(n.xz, eye.xz)) / max(0.01, length(n.xz));
+        cut = 0.06 + 0.88 * side + 0.93 * (clump - 0.5) - 0.17 * vSpray + 0.42 * abs(eye.y);
+        cut -= 0.16 * smoothstep(0.71, 0.98, vUp);
+        if (vForm == 0.0) cut -= 0.08;
+      }
+      cut += 1.0 - close;
+      // Noise never passes 1, so most of a crown needs no look at it.
+      if (cut < 1.0 && noise(vPos * (needles ? vec3(4.6, 8.4, 4.6) : vec3(2.6)) + 7.0) > cut) discard;
+    }
+    // For someone standing beside it, each spray breaks up into single flowers.
+    float foot = bloom > 0.0 ? bloom * (1.0 - smoothstep(18.0, 70.0, vDist)) : 0.0;
+    if (vLeaf > 0.5 && (spray < 0.43 * close * bloom || (foot > 0.0 && noise(vPos * 17.0) + spray * 0.5 < 0.72 * foot))) discard;
+    #endif
+    vec3 green = mix(vec3(0.22, 0.28, 0.15), vec3(0.34, 0.37, 0.21), vSeed);
+    vec3 bark = vec3(0.34, 0.29, 0.24);
+    if (needles) {
+      if (is(2.0)) green *= vec3(0.72, 0.84, 0.92);
+      green *= mix(vec3(0.89, 0.94, 1.02), vec3(1.12, 1.06, 0.97), vSeed);
+      if (vForm == 0.0) {
+        bark = vec3(0.52, 0.31, 0.18) * (0.66 + 0.44 * smoothstep(0.01, 0.08, abs(clump - 0.5)));
+      } else if (vForm == 1.0) bark = vec3(0.45, 0.265, 0.17);
+      #ifndef TWIGS
+      green *= (vForm == 0.0 ? 0.89 : vForm == 2.0 ? 0.82 : 0.77) + 0.32 * vSpray;
+      #endif
+    } else if (is(3.0)) { green *= vec3(1.02, 1.08, 0.88); bark = vec3(0.45, 0.40, 0.33); }
+    else if (is(4.0)) green *= vec3(0.70, 0.82, 0.80);
+    else if (is(5.0)) { green *= vec3(1.22, 1.20, 1.02); bark = mix(vec3(0.80, 0.79, 0.75), vec3(0.20, 0.19, 0.18), close * step(0.70, noise(vPos * vec3(2.0, 9.0, 2.0)))); }
+    else if (is(6.0)) { green *= vec3(1.20, 1.16, 0.96); bark = mix(vec3(0.66, 0.64, 0.52), vec3(0.42, 0.40, 0.31), close * smoothstep(0.45, 0.6, noise(vPos * vec3(5.0, 3.0, 5.0)))); }
+    else if (is(7.0)) green *= vec3(0.74, 0.92, 0.72);
+    else if (is(8.0)) green *= vec3(1.20, 1.28, 0.88);
+    else if (is(9.0)) { green = mix(green, vec3(0.37, 0.42, 0.34), 0.75); bark = vec3(0.70, 0.64, 0.56); }
+    else if (is(10.0)) green = mix(vec3(0.27, 0.12, 0.14), vec3(0.36, 0.16, 0.18), vSeed);
+    else if (is(11.0)) green *= vec3(1.09, 1.23, 0.89);
+    else if (is(12.0)) { green *= vec3(0.56, 0.72, 0.69); bark = vec3(0.42, 0.29, 0.22); }
+    else if (is(13.0)) { green *= vec3(0.78, 0.99, 0.78); bark = vec3(0.49, 0.44, 0.38); }
+    else if (is(14.0)) green *= vec3(0.76, 0.85, 0.73);
+    else if (vShape > 14.5) {
+      bark = vec3(0.20, 0.16, 0.15);
+      #ifdef TWIGS
+      bark *= 1.6; // the picture of the bark has its own dark cracks
+      #endif
+    }
+    vec3 c = (vLeaf > 0.5 ? green * leafShade(clump, close) : bark) * tint;
+    if (bloom > 0.0 && vLeaf > 0.5) {
+      // Kanzan is pink, and the others are nearly white. Buds and shade between the flowers are deeper than the petals.
+      bool pink = is(16.0);
+      vec3 petal = pink ? mix(vec3(0.95, 0.36, 0.55), vec3(0.98, 0.47, 0.64), vSeed) : mix(vec3(0.95, 0.84, 0.88), vec3(1.02, 0.95, 0.96), vSeed);
+      petal *= 1.0 + close * (clump - 0.5) * 0.3;
+      petal = mix(petal * (pink ? vec3(0.66, 0.50, 0.54) : vec3(0.78, 0.69, 0.73)), petal, smoothstep(0.40, 0.66, spray));
+      #ifdef TWIGS
+      petal *= tint;
+      #else
+      float near = 1.0 - smoothstep(60.0, 260.0, vDist);
+      petal *= 1.0 + near * (noise(vPos * 13.0) - 0.5) * 0.5;
+      petal = mix(petal, vec3(0.50, 0.24, 0.27), near * step(pink ? 0.80 : 0.86, noise(vPos * 9.0 + 5.0)) * 0.6);
+      #endif
+      c = mix(c, petal, bloom);
+    }
+    c = leafSnow(c, n.y, clump);
+    float sun = (max(dot(n, uSun) * 0.75 + 0.25, 0.0) + through) * (1.0 - uStorm * 0.75) * reached(vPos, n);
+    c *= uShade * mix(vec3(0.50, 0.54, 0.62), vec3(0.64, 0.68, 0.75), 0.5 + 0.5 * n.y) + uBeam * sun * 0.72;
+    c *= mix(0.62, 1.05, smoothstep(0.25, 0.85, vUp));
+    #ifdef FESTIVE
+    // Christmas lights: every tree around the middle of town is wrapped, and most others. A tree has one color, and some have all of them.
+    if (uFestive > 0.01 && vLeaf > 0.5) {
+      float pick = fract(vSeed * 13.7), hue = fract(vSeed * 47.3); bool town = distance(vPos.xz, uMiddle.xy) < uMiddle.z;
+      if (pick < (town ? 0.97 : 0.66)) {
+        vec3 q = vPos * 2.3, cell = floor(q), off = (fract(q) - 0.5 - 0.5 * (vec3(hash(cell), hash(cell + 7.0), hash(cell + 13.0)) - 0.5)) / 2.3;
+        off -= n * dot(off, n);
+        float px = max(length(dFdx(vPos)), length(dFdy(vPos))), near = 1.0 - smoothstep(0.10, 0.42, px), d = length(off), one = hash(cell + 3.0);
+        float which = hue < 0.10 ? floor(one * 6.0) : hue < 0.36 ? 0.0 : hue < 0.62 ? 1.0 : hue < 0.76 ? 2.0 : hue < 0.86 ? 3.0 : hue < 0.95 ? 4.0 : 5.0;
+        vec3 light = which < 0.5 ? vec3(1.0, 0.13, 0.10) : which < 1.5 ? vec3(1.0, 0.66, 0.26) : which < 2.5 ? vec3(0.88, 0.93, 1.0) : which < 3.5 ? vec3(0.16, 0.38, 1.0) : which < 4.5 ? vec3(0.10, 0.86, 0.34) : vec3(0.72, 0.26, 1.0);
+        // Real bulbs beside someone, and larger ones from the air, where they would be too small to see.
+        float tight = mix(2600.0, 260.0, smoothstep(4.0, 95.0, vDist)), bulb = exp(-d * d * tight) * 2.4 + exp(-d * d * tight * 0.17) * 0.8, blink = 0.82 + 0.18 * sin(uTime * (1.0 + 2.0 * one) + one * 40.0);
+        // From afar the bulbs melt into a glow that is brightest where the crown faces the eye and thin at its edge.
+        float body = 0.46 + 0.42 * clump, dim = mix(0.62, 1.0, exp(-vDist / 1500.0));
+        c = mix(c, c * 0.45 + light * 0.09, uFestive) + light * uFestive * mix(body * dim, bulb * blink, near);
+        c += vec3(0.8) * uFestive * near * exp(-d * d * tight * 5.0);
+      }
+    }
+    #endif
+    return haze(c, vDist, vPos);
+  }
+`,ct=`
+  ${we}
+  void main() {
+    if (twigsHere()) discard;
+    gl_FragColor = vec4(treeColor(vec3(1.0), 0.0, normalize(vNormal2)), 1.0);
+  }
+`,ut=`
+  ${se}
+  uniform vec3 uSun;
+  varying float vDist;
+  void main() {
+    mat2 turn;
+    vec3 p = shaped(position);
+    float form = coniferForm();
+    if (form >= 0.0 && aLeaf > 0.5) p = whorl(p, p.y, form);
+    p = stand(p, turn);
+    // Slide along the sunlight until it meets the slope.
+    vec2 ray = uSun.xz / uSun.y, off = p.xz - aTree.xy;
+    p.xz -= ray * (p.y - aGround.x - dot(aGround.yz, off)) / max(0.3, 1.0 - dot(aGround.yz, ray));
+    p.y = aGround.x + dot(aGround.yz, p.xz - aTree.xy) + (aGround.x == 0.0 ? 0.0 : 0.5);
+    vec4 mv = modelViewMatrix * vec4(p, 1.0);
+    vDist = -mv.z;
+    gl_Position = projectionMatrix * mv;
+  }
+`,dt=`
+  uniform float uStorm; uniform float uFar; uniform float uDark; uniform vec3 uGround;
+  varying float vDist;
+  void main() { gl_FragColor = vec4(vec3(0.13, 0.16, 0.24) * uGround, uDark * (1.0 - uStorm * 0.8) * (1.0 - smoothstep(uFar * 0.4, uFar, vDist))); }
+`,be=`
+  uniform sampler2D uRoofs; uniform vec3 uRoofsAt; uniform float uTime;
+  #ifndef SMALL
+  uniform vec4 uNightSources[8]; uniform vec3 uNightColors[8]; uniform int uNightCount;
+  #endif
+  varying vec3 vLie; varying vec3 vWay;
+  /** The sky while it rains, in the same colors as skyFragment. */
+  vec3 clouds(float up) { return mix(mix(uHorizon, uHorizon * 0.88, smoothstep(-0.01, 0.12, up)), uHorizon * 0.68, smoothstep(0.08, 0.4, up)); }
+  float roofAt(vec2 p) { return texture2D(uRoofs, (p - uRoofsAt.xy) / (2.0 * uRoofsAt.z) + 0.5).r; }
+  /** What still water mirrors: the sky, and the real outlines of the buildings around, with made-up windows. r is where the light comes from. */
+  vec3 around(vec3 at, vec3 r) {
+    vec3 c = clouds(r.y);
+    vec2 way = r.xz / max(length(r.xz), 0.001);
+    float climb = max(r.y, 0.0) / max(length(r.xz), 0.001), far = 3.0, before = 0.0;
+    // Follows the light until it meets a building.
+    for (int i = 0; i < 10; i++) {
+      if (roofAt(at.xz + way * far) > at.y + climb * far) {
+        // Finds the wall more exactly, or its windows would lean.
+        for (int k = 0; k < 7; k++) { float mid = (before + far) * 0.5; if (roofAt(at.xz + way * mid) > at.y + climb * mid) far = mid; else before = mid; }
+        // Most walls run along the street or across it.
+        vec2 street = vWay.z > 0.0 ? vWay.xy : vec2(1.0, 0.0), wide = vec2(-street.y, street.x);
+        float up = climb * far, side = dot(at.xz + way * far, abs(dot(way, wide)) > 0.3 ? street : wide);
+        // Shop windows are wider than the ones above them.
+        vec2 pane = up < 4.0 ? vec2(side / 5.2, up / 4.0) : vec2(side / 2.6, up / 3.3), in_ = abs(fract(pane) - 0.5) * (up < 4.0 ? vec2(0.62, 0.85) : vec2(1.0));
+        float glass = (1.0 - smoothstep(0.2, 0.34, in_.x)) * (1.0 - smoothstep(0.24, 0.38, in_.y)) * (1.0 - smoothstep(35.0, 90.0, far));
+        vec3 lit = up < 4.0 ? vec3(1.0, 0.80, 0.56) : step(0.55, hash(floor(pane) + 7.0)) * vec3(1.0, 0.72, 0.42);
+        // By day the air and the water take the color out of a wall, more so higher up and farther away.
+        vec3 wall = mix(vec3(0.45, 0.46, 0.48), vec3(0.26, 0.29, 0.33), glass * 0.8) * uShade * 0.8;
+        return mix(wall, c, (1.0 - uNight) * (0.22 + 0.4 * smoothstep(0.0, 1.8, climb) + 0.25 * smoothstep(20.0, 120.0, far))) + uNight * glass * lit;
+      }
+      before = far;
+      far *= 1.5;
+    }
+    return c;
+  }
+  /** What damp asphalt mirrors: only a blur of the sky, and of a row of houses along the street. */
+  vec3 blurred(vec3 r) {
+    float climb = max(r.y, 0.0) / max(length(r.xz), 0.001), side = abs(r.x * vWay.y - r.z * vWay.x) / max(length(r.xz), 0.001);
+    float house = vWay.z > 0.0 ? 1.0 - smoothstep(0.2, 1.6, climb / max(side, 0.08)) : 0.0;
+    return mix(clouds(r.y), vec3(0.42, 0.40, 0.385) * uShade * 0.8 + uNight * vec3(1.0, 0.76, 0.48) * (0.10 + 0.40 * exp(-climb * 4.0)), house * 0.8);
+  }
+  /** Street lamps in the water: long streaks toward whoever looks, longest where the surface is rough. They stand where build.ts puts them. */
+  vec3 lamplight(float across, float along, float half_, vec3 r, float still) {
+    vec2 to = vec2(r.x * vWay.x + r.z * vWay.y, r.x * vWay.y - r.z * vWay.x);
+    to /= max(length(to), 0.001);
+    float apart = half_ >= 5.5 ? 26.0 : 38.0, first = floor((along - 20.0) / apart) + (to.x > 0.0 ? 1.0 : 0.0), climb = r.y / max(length(r.xz), 0.001), sum = 0.0;
+    for (int i = 0; i < 4; i++) {
+      float n = first + float(i) * (to.x > 0.0 ? 1.0 : -1.0), stands = 20.0 + n * apart;
+      if (n < 0.0 || stands > vWay.z) continue;
+      vec2 lamp = vec2(stands - along, (mod(n, 2.0) < 0.5 ? half_ : -half_) - across);
+      float away = dot(lamp, to);
+      if (away < 0.5) continue;
+      float beside = (lamp.x * to.y - lamp.y * to.x) / (0.16 + away * mix(0.045, 0.02, still)), rise = (climb - 8.0 / away) / mix(0.55, 0.22, still);
+      sum += exp(-beside * beside - rise * rise) / (1.0 + away * 0.012);
+    }
+    return vec3(1.0, 0.66, 0.32) * sum;
+  }
+  #ifndef SMALL
+  /** Whether no building stands between a spot on the ground and a light. The last meters don't count, because a sign hangs on a building of its own, and the picture of rooftops is too coarse to tell its wall from the street. */
+  float clearTo(vec3 at, vec3 to) {
+    float far = length(to.xz - at.xz);
+    // One step for each cell of that picture, so no building is stepped over.
+    for (int k = 1; k < 25; k++) {
+      float gone = float(k) * 4.0;
+      if (gone > far - 6.0) break;
+      vec3 p = mix(at, to, gone / far);
+      if (roofAt(p.xz) > p.y + 2.0) return 0.0;
+    }
+    return 1.0;
+  }
+  /** Signs, shop windows and headlights in the water: sharp in a puddle, and long soft streaks on damp asphalt. */
+  vec3 reflectedLights(vec3 at, vec3 r, float still, float strength) {
+    vec3 sum = vec3(0.0);
+    vec2 way = r.xz / max(length(r.xz), 0.001);
+    float climb = r.y / max(length(r.xz), 0.001);
+    for (int i = 0; i < 8; i++) {
+      if (i >= uNightCount) break;
+      vec4 source = uNightSources[i];
+      vec2 delta = source.xz - at.xz;
+      float away = dot(delta, way);
+      if (away <= 1.0 || away > 100.0) continue;
+      float beside = (delta.x * way.y - delta.y * way.x) / (source.w + away * mix(0.05, 0.025, still));
+      float rise = (climb - (source.y - at.y) / away) / mix(0.65, 0.32, still);
+      float off = beside * beside + rise * rise;
+      if (off > 5.5) continue;
+      float much = exp(-off) / (1.0 + away * 0.025) * strength;
+      // Too faint to see, so it isn't worth looking for buildings in between.
+      if (much < 0.002) continue;
+      sum += uNightColors[i] * much * clearTo(at, source.xyz);
+    }
+    return sum;
+  }
+  #endif
+  /** x: how damp it is, y: how much water stands there, z: how much runs down. */
+  vec3 rainOn(float across, float along, float half_, float rain) {
+    float slope = length(vLie.xy), level = 1.0 - smoothstep(0.018, 0.045, slope);
+    // The top of a rise is level too, but nothing gathers there.
+    level *= smoothstep(-0.12, 0.0, vLie.z);
+    float dips = soft(vPos.xz * 0.17 + 60.0) * 0.72 + soft(vPos.xz * 0.61 + 4.0) * 0.2 + soft(vPos.xz * 2.3) * 0.08;
+    // The middle of a street is a little higher than its edges.
+    if (uWalk < 0.5) dips += 0.12 * smoothstep(half_ * 0.45, half_, abs(across));
+    else dips -= 0.06;
+    dips += 0.25 * smoothstep(0.02, 0.2, vLie.z);
+    float stands = level * smoothstep(0.58, 0.64, dips - 0.3 * (1.0 - rain));
+    return vec3(rain, stands * rain, smoothstep(0.02, 0.07, slope) * rain);
+  }
+  /** Rings where drops fall. */
+  vec2 rings(vec2 at) {
+    vec2 sum = vec2(0.0);
+    for (int i = 0; i < 2; i++) {
+      vec2 p = at * (i == 0 ? 2.1 : 3.3) + float(i) * 0.37, cell = floor(p), d = fract(p) - 0.5;
+      float own = hash(cell), clock = uTime * 1.4 + own * 9.0, t = fract(clock);
+      d += (vec2(hash(cell + floor(clock)), hash(cell - floor(clock) + 5.0)) - 0.5) * 0.5;
+      float far = length(d) - t * 0.42;
+      sum += normalize(d + 0.001) * sin(far * 60.0) * exp(-far * far * 700.0) * (1.0 - t);
+    }
+    return sum;
+  }
+  vec3 mirror(vec3 c, vec3 rain, float across, float along, float half_) {
+    vec3 eye = normalize(cameraPosition - vPos), n = normalize(vec3(-vLie.x, 1.0, -vLie.y));
+    float near = 1.0 - smoothstep(8.0, 26.0, vDist), damp = rain.x * (1.0 - rain.y);
+    n.xz += rings(vPos.xz) * 0.055 * rain.y * near;
+    // Falling rain never leaves a puddle quite still, so the edges of what it mirrors waver.
+    n.xz += (vec2(soft(vPos.xz * 3.1 + uTime * 0.7), soft(vPos.xz * 3.1 + 30.0 - uTime * 0.6)) - 0.5) * 0.035 * rain.y * near;
+    // Water runs down along the street, and changes sides at the top of a hill, where there is none of it.
+    float fall = dot(vLie.xy, vec2(vWay.x, vWay.y)), bend = across + 0.5 * soft(vec2(along * 0.25, 3.0)), thread = soft(vec2(bend * 5.0, along * 0.1 + sign(fall) * uTime * 0.45)) * 0.65 + soft(vec2(bend * 11.0, along * 0.3 + sign(fall) * uTime * 0.9)) * 0.35;
+    float runs = rain.z * smoothstep(0.02, 0.06, abs(fall)) * smoothstep(0.52, 0.72, thread) * (1.0 - smoothstep(14.0, 45.0, vDist));
+    // Asphalt keeps its grain under a thin film, so that mirrors softly.
+    n.xz += (vec2(soft(vPos.xz * 6.0), soft(vPos.xz * 6.0 + 40.0)) - 0.5) * 0.07 * damp * (1.0 - smoothstep(6.0, 22.0, vDist));
+    n = normalize(n);
+    float bare = 1.0 - clamp(dot(eye, n), 0.0, 1.0), much = 0.03 + 0.97 * bare * bare * bare * bare;
+    float shine = much * mix((0.28 + 0.2 * uNight) * damp + 0.35 * runs, 0.95, rain.y);
+    if (shine < 0.004) return c;
+    vec3 r = reflect(-eye, n);
+    r.y = abs(r.y);
+    vec3 seen = blurred(r);
+    if (rain.y > 0.01) seen = mix(seen, around(vPos, r), rain.y);
+    c = mix(c, seen, shine);
+    if (uNight > 0.05 && vWay.z > 0.0) c += uNight * lamplight(across, along, half_, r, rain.y) * mix(0.45 * damp + 0.2 * runs, 1.0, rain.y) * (0.12 + 0.88 * much);
+    #ifndef SMALL
+    if (uNight > 0.05 && uNightCount > 0) c += reflectedLights(vPos, r, rain.y, uNight * mix(0.7 * damp + 0.2 * runs, 1.0, rain.y) * (0.3 + 0.7 * much));
+    #endif
+    return c;
+  }
+`,ht=`
+  attribute float aAlong; attribute vec3 aRoad; attribute vec3 aLie; attribute vec3 aWay;
+  varying vec4 vRoad; varying vec3 vPos; varying float vDist; varying vec3 vLie; varying vec3 vWay;
+  void main() {
+    vRoad = vec4(aRoad.x/512.0, aRoad.z/128.0, aRoad.y/512.0, aAlong); vLie = aLie; vWay = aWay; vPos = (modelMatrix * vec4(position, 1.0)).xyz;
+    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    vDist = -mv.z;
+    gl_Position = projectionMatrix * mv;
+  }
+`,vt=`
+  ${re}
+  ${g}
+  ${A}
+  ${T}
+  uniform float uWalk; uniform float uStorm; uniform vec2 uSett; uniform vec3 uSettDark; uniform vec3 uSettLight;
+  varying vec4 vRoad; varying vec3 vPos; varying float vDist;
+  float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+  float soft(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + 1.0), f.x), f.y); }
+  ${be}
+  // 1 between a and b, with edges one pixel soft.
+  float within(float x, float a, float b) { float w = max(fwidth(x), 0.001); return smoothstep(a - w, a + w, x) * (1.0 - smoothstep(b - w, b + w, x)); }
+  float stroke(vec2 p, vec2 a, vec2 b) {
+    vec2 d = b - a;
+    return length(p - a - d * clamp(dot(p - a, d) / dot(d, d), 0.0, 1.0));
+  }
+  // White bicycle stencil with the wheels along the path.
+  float bicycle(vec2 p) {
+    vec2 a = vec2(-0.49, 0.17), b = vec2(0.49, 0.17), c = vec2(-0.13, 0.17);
+    vec2 d = vec2(-0.33, -0.21), e = vec2(0.26, -0.21);
+    float r = abs(length(vec2(abs(p.x), p.y) - b) - 0.27);
+    r = min(r, min(stroke(p,a,c), stroke(p,a,d)));
+    r = min(r, min(stroke(p,c,e), stroke(p,d,e)));
+    r = min(r, min(stroke(p,c,vec2(-0.4,-0.35)), stroke(p,b,vec2(0.21,-0.36))));
+    r = min(r, min(stroke(p,vec2(-0.5,-0.35),vec2(-0.3,-0.35)), stroke(p,vec2(0.21,-0.36),vec2(0.42,-0.36))));
+    float aa = max(fwidth(p.x), fwidth(p.y));
+    return 1.0 - smoothstep(0.032 - aa, 0.032 + aa, r);
+  }
+  // Stones laid by hand, with their long side across the street: rows wander a little, each is set off from the last by a different amount, and the stones differ in width.
+  // Their corners are round, so the joints widen where four meet. From far away they blend into their average.
+  vec3 setts(float across, float along, float grain) {
+    vec2 sett = vec2(across, along) / uSett, most = uSett / min(uSett.x, uSett.y);
+    // How much of a stone one pixel covers. Joints soften with it and are gone before they are finer than a pixel, or they would form rings.
+    float pixel = max(fwidth(sett.x), fwidth(sett.y)), fine = 1.0 - smoothstep(0.2, 0.7, pixel), blur = 0.4 * pixel;
+    sett.y += 0.3 * (soft(vec2(across, along) * 0.9) - 0.5);
+    float row = floor(sett.y);
+    sett.x += hash(vec2(row, 7.0)) + 0.25 * soft(vec2(sett.x * 0.7, row * 3.1));
+    vec2 corner = (abs(fract(sett) - 0.5) - 0.5) * most + 0.18;
+    float seam = 0.18 - length(max(corner, 0.0)) - min(max(corner.x, corner.y), 0.0);
+    float gap = mix(0.24, 1.0 - smoothstep(0.03 - blur, 0.09 + blur, seam), fine), head = mix(0.45, smoothstep(0.04 - blur, 0.3 + blur, seam), fine);
+    float stone = mix(0.5, hash(floor(sett)), fine) * 0.7 + 0.3 * soft(vec2(across, along) * 1.3);
+    return mix(uSettDark, uSettLight, stone) * (1.0 + 0.12 * grain + 0.10 * (head - 0.45) - 0.42 * gap);
+  }
+  void main() {
+    #ifdef PITS
+    cutPits(vPos.xz);
+    #endif
+    float across = vRoad.x, free = vRoad.y, half_ = vRoad.z, along = vRoad.w, off = abs(across), close = 1.0 - smoothstep(25.0, 90.0, vDist);
+    // Differentiate before wrapping so a stripe boundary cannot widen into a seam.
+    float stripeAA = clamp(fwidth(across / 1.3), .001, .249);
+    float grain = (soft(vPos.xz * 9.0) - 0.5) * close + (soft(vPos.xz * 0.35) - 0.5) * 0.9;
+    vec3 c;
+    // Where a place says which of its streets have small setts, every stone lies in rows across its street.
+    bool rows = uWalk > 4.5;
+    if (uWalk > 2.5 && !rows) {
+      bool crossing = uWalk > 3.5;
+      c = (crossing ? vec3(0.18, 0.45, 0.63) : vec3(0.31, 0.326, 0.335)) * (1.0 + 0.14 * grain);
+      float rim = within(half_ - off, 0.06, 0.16);
+      if (crossing) rim *= within(fract(along / 1.6), 0.0, 0.6);
+      float mark = bicycle(vec2(mod(along + 24.0, 29.0) - 0.5, across)) * close;
+      c = mix(c, vec3(0.90, 0.89, 0.84), max(rim, mark));
+    } else if (rows && free < 0.5) {
+      c = setts(across, along, grain);
+    } else if (uWalk > 1.5) {
+      vec2 block = (rows ? vec2(across, along) : vPos.xz) / vec2(0.65, 0.36);
+      block.x += 0.5 * mod(floor(block.y), 2.0);
+      float grout = max(within(fract(block.x), 0.0, 0.025), within(fract(block.y), 0.0, 0.045));
+      // Beside gray setts the slabs are a light gray stone.
+      c = (rows ? vec3(0.64, 0.61, 0.56) : vec3(0.69, 0.57, 0.46)) * (1.0 + 0.10 * grain + close * (0.32 * (hash(floor(block)) - 0.5) - 0.46 * grout));
+    } else if (uWalk > 0.5) {
+
+      float edge = off - half_;
+      vec2 paver = vec2((edge-0.36)/1.08, along/0.78);
+      paver.y += 0.5*mod(floor(paver.x),2.0);
+      if(edge<0.36) paver = vec2(.5,along/1.32);
+      vec2 joint = abs(fract(paver+0.5)-0.5);
+      float seam = min(joint.x,joint.y);
+      float cut = (1.0-smoothstep(0.004,0.035,seam))*close;
+      float bevel = (1.0-smoothstep(0.03,0.067,seam))*close;
+      float stone = hash(floor(paver));
+      c = mix(vec3(0.49,0.495,0.50),vec3(0.76,0.715,0.645),stone);
+      if(edge<0.36) c = vec3(0.84,0.81,0.74)*(0.91+0.12*stone);
+      c *= (1.0+0.17*grain+0.16*bevel-0.49*cut);
+      if(edge<0.36){
+        vec3 face=normalize(cross(dFdx(vPos),dFdy(vPos)));
+        float upright=1.0-smoothstep(.1,.6,abs(face.y));
+        c*=1.0-upright*(.31-.09*face.x);
+      }
+    } else if (free > 110.0) {
+      // COBBLED in explore/streets.ts. No lines are painted on cobbles.
+      c = setts(across, along, grain);
+    } else {
+      float gutter = half_-off;
+      float track = abs(abs(off-half_*0.5)-0.86);
+      c = vec3(0.192,0.215,0.25)*(1.0+0.34*grain+0.19*smoothstep(0.06,0.57,track)*close);
+      float drain = within(gutter,0.04,0.44)*within(mod(along,16.0),0.1,0.91)*close;
+      float slot = within(fract(along*11.0),0.1,0.69);
+      c *= 1.0-drain*(.16+.45*slot)*step(6.0,free);
+      float worn = 0.72 + 0.28 * soft(vPos.xz * 3.0), line = 0.0;
+      // Dashes between lanes, which stop before a crossing.
+      if (half_ >= 4.0) line = max(line, within(off, -1.0, 0.07) * within(fract(along / 9.0), 0.0, 0.34) * step(7.0, free));
+      if (half_ >= ${C/2}) line = max(line, within(abs(off - half_ * 0.5), -1.0, 0.07) * within(fract(along / 9.0), 0.0, 0.34) * step(7.0, free));
+      if (half_ >= 3.0) {
+        line = max(line, within(free, 1.0, 4.0) * (1.0-smoothstep(.25-stripeAA,.25+stripeAA,abs(fract(across / 1.3)-.5))) * step(off, half_ - 0.5));
+        line = max(line, within(free, 5.2, 5.6) * step(off, half_ - 0.4));
+      }
+      c = mix(c, vec3(0.80, 0.80, 0.77), line * worn);
+    }
+    c = mix(c, vec3(0.90, 0.92, 0.95), uSnow * (uWalk > 0.5 ? 0.85 : 0.55));
+    float rain = uStorm * (1.0 - uSnow);
+    vec3 water = rain > 0.01 ? rainOn(across, along, half_, rain) : vec3(0.0);
+    // What soaks up water turns darker.
+    c *= mix(1.0, uWalk > 0.5 ? 0.66 : 0.58, water.x) * mix(1.0, 0.8, water.y);
+    #ifdef HILLS
+    c = mix(c, c * vec3(0.62, 0.64, 0.69), (1.0 - uStorm * 0.8) * (1.0 - reached(vPos, vec3(0.0, 1.0, 0.0))) * smoothstep(0.0, 0.3, uDark));
+    #endif
+    // Lamplight pools on the street after dark.
+    c = c * uGround + c * uNight * vec3(0.62, 0.42, 0.22) * (0.6 + 0.4 * cos(along * 0.2417));
+    if (rain > 0.01) c = mirror(c, water, across, along, half_);
+    gl_FragColor = vec4(haze(c, vDist, vPos), 1.0 - smoothstep(210.0, 270.0, vDist));
+  }
+`,mt=`
+  varying vec3 vColor; varying vec3 vN; varying float vUp; varying float vEnd; varying float vDist; varying vec3 vAt; varying vec3 vPos;
+  void main() {
+    vColor = instanceColor; vAt = position; vPos = (instanceMatrix * vec4(position, 1.0)).xyz;
+    vN = normalize(mat3(instanceMatrix) * normal);
+    vUp = position.y; vEnd = normal.z;
+    vec4 mv = modelViewMatrix * instanceMatrix * vec4(position, 1.0);
+    vDist = -mv.z;
+    gl_Position = projectionMatrix * mv;
+  }
+`,pt=`
+  ${g}
+  varying vec3 vPos;
+  varying vec3 vColor; varying vec3 vN; varying float vUp; varying float vEnd; varying float vDist; varying vec3 vAt;
+  void main() {
+    // Dark glass around the upper half, body color on the roof and below.
+    vec3 c = vN.y < 0.5 && vUp > 1.7 ? vec3(0.16, 0.19, 0.23) : vColor;
+    c *= 0.62 * uShade + 0.45 * uBeam / vec3(1.0, 0.91, 0.76) * max(dot(vN, uSun), 0.0);
+    #ifdef CLOSE
+    if (vUp > 1.74 && vUp < 2.84) c = vec3(0.13, 0.16, 0.20) * (0.5 + 0.5 * uShade);
+    // Tires, a bumper line, and lamps the size of real ones.
+    if (vUp < 0.62 || abs(vAt.x) > 1.86) c = vec3(0.07) * (0.4 + uShade);
+    bool lamp = abs(vEnd) > 0.5 && abs(vAt.x) > 1.05 && abs(vAt.x) < 1.75 && vUp > 1.05 && vUp < 1.5;
+    if (lamp) c = vEnd > 0.0 ? vec3(0.85, 0.86, 0.84) : vec3(0.55, 0.08, 0.06);
+    #else
+    bool lamp = abs(vEnd) > 0.5 && vUp < 1.8;
+    #endif
+    // Headlights in front, tail lights behind.
+    if (lamp) c = mix(c, vEnd > 0.0 ? vec3(1.0, 0.93, 0.78) : vec3(0.85, 0.10, 0.06), uNight);
+    gl_FragColor = vec4(haze(c, vDist, vPos), 1.0);
+  }
+`;export{J as a,Ne as b,Oe as c,He as d,Ge as e,S as f,ze as g,ke as h,j as i,Te as j,le as k,fe as l,V as m,De as n,Ee as o,Ae as p,We as q,Le as r,de as s,Fe as t,Re as u,je as v,Ve as w,g as x,pe as y,T as z,Ke as A,Ye as B,Xe as C,Je as D,Ze as E,Qe as F,xe as G,et as H,tt as I,ot as J,at as K,it as L,rt as M,st as N,nt as O,lt as P,ge as Q,ft as R,ye as S,we as T,ct as U,ut as V,dt as W,ht as X,vt as Y,mt as Z,pt as _};

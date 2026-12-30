@@ -1,0 +1,152 @@
+{
+  "format": "openworld",
+  "version": 2,
+  "town": {
+    "name": "Rouen",
+    "insee_code": "76540"
+  },
+  "map": {
+    "title": "Rouen en 3D",
+    "author": "omartineau",
+    "code": "https://github.com/omartineau/openworld-rouen",
+    "style": "low-poly"
+  },
+  "engine": {
+    "name": "OpenCities / Three.js",
+    "api": "webgl"
+  },
+  "licences": {
+    "models": "CC BY 4.0",
+    "code": "MIT",
+    "data": "ODbL 1.0"
+  },
+  "data": [
+    {
+      "name": "OpenStreetMap contributors",
+      "licence": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "nature": "observed"
+    },
+    {
+      "name": "IGN, LiDAR HD (MNT)",
+      "licence": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+      "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+      "nature": "measured"
+    },
+    {
+      "name": "IGN, BD TOPO",
+      "licence": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdtopo",
+      "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+      "nature": "measured"
+    },
+    {
+      "name": "IGN, BD ORTHO",
+      "licence": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdortho",
+      "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+      "nature": "observed"
+    },
+    {
+      "name": "IGN, LiDAR HD 0561-6929",
+      "licence": "Licence Ouverte 2.0",
+      "url": "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0561_6929_PTS_LAMB93_IGN69.copc.laz",
+      "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+      "nature": "measured"
+    },
+    {
+      "name": "IGN, LiDAR HD (MNS)",
+      "licence": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+      "nature": "measured"
+    },
+    {
+      "name": "IGN, LiDAR HD 0561-6930",
+      "licence": "Licence Ouverte 2.0",
+      "url": "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0561_6930_PTS_LAMB93_IGN69.copc.laz",
+      "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+      "nature": "measured"
+    },
+    {
+      "name": "IGN, LiDAR HD 0560-6929",
+      "licence": "Licence Ouverte 2.0",
+      "url": "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0560_6929_PTS_LAMB93_IGN69.copc.laz",
+      "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+      "nature": "measured"
+    },
+    {
+      "name": "IGN, LiDAR HD 0560-6930",
+      "licence": "Licence Ouverte 2.0",
+      "url": "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0560_6930_PTS_LAMB93_IGN69.copc.laz",
+      "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+      "nature": "measured"
+    },
+    {
+      "name": "IGN, LiDAR HD (nuages de points)",
+      "licence": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/nuages-de-points-lidar-hd",
+      "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+      "nature": "measured"
+    },
+    {
+      "name": "OpenCities — Rouen, carte et bâtiments",
+      "licence": "ODbL 1.0",
+      "url": "https://github.com/omartineau/opencities/blob/b416d75efeb58e5dec543601d84971213cc6e404/places/fr/rouen",
+      "nature": "estimated",
+      "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/"
+    },
+    {
+      "name": "omartineau — 60 modèles originaux et cadran du Gros-Horloge",
+      "licence": "CC BY 4.0",
+      "url": "https://github.com/omartineau/opencities/blob/b416d75efeb58e5dec543601d84971213cc6e404/places/fr/rouen/SOURCES.md",
+      "nature": "estimated",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "name": "Wikidata — noms multilingues",
+      "licence": "CC0 1.0",
+      "url": "https://www.wikidata.org/wiki/Q30974",
+      "nature": "observed",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "name": "ambientCG — Bricks001 (texture adaptée)",
+      "licence": "CC0 1.0",
+      "url": "https://ambientcg.com/view?id=Bricks001",
+      "nature": "observed",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "name": "ambientCG — PaintedPlaster001 (texture adaptée)",
+      "licence": "CC0 1.0",
+      "url": "https://ambientcg.com/view?id=PaintedPlaster001",
+      "nature": "observed",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "name": "ambientCG — Concrete001 (texture adaptée)",
+      "licence": "CC0 1.0",
+      "url": "https://ambientcg.com/view?id=Concrete001",
+      "nature": "observed",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "name": "ambientCG — RoofingTiles001 (texture adaptée)",
+      "licence": "CC0 1.0",
+      "url": "https://ambientcg.com/view?id=RoofingTiles001",
+      "nature": "observed",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "name": "OpenCities — véhicules, végétation et ciel procédural",
+      "licence": "MIT",
+      "url": "https://github.com/omartineau/opencities/blob/b416d75efeb58e5dec543601d84971213cc6e404/DATA-LICENSE.md",
+      "nature": "invented",
+      "licence_url": "https://github.com/omartineau/opencities/blob/b416d75efeb58e5dec543601d84971213cc6e404/LICENSE"
+    }
+  ],
+  "display_permission": true
+}
